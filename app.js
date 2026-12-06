@@ -1,6 +1,6 @@
-/* Wealthy dashboard — Firebase auth + Firestore, vanilla JS */
+/* WrapGuy dashboard — Firebase auth + Firestore, vanilla JS */
 (async function () {
-  const CFG = window.__WEALTHY_CFG__;
+  const CFG = window.__WRAPGUY_CFG__;
   const $ = (s) => document.querySelector(s);
   const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 
