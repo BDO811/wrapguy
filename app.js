@@ -273,6 +273,79 @@
     }
   };
 
+  // ---- UGC video ideas repository (static; add new ideas to UGC_IDEAS) ----
+  const UGC_IDEAS = [
+    {
+      id: "ai-ugc-creator",
+      title: "AI UGC creator — promote any brand's product without filming",
+      added: "2026-12-06",
+      source: { name: "Sophie Navarrett", handle: "@SophieNavarrett", date: "2026-12-04",
+                url: "https://x.com/SophieNavarrett/status/2128999243755229296" },
+      summary: "Everything in the video is 100% AI: build a reusable AI character, then recreate any reference UGC video with that character — no filming, no camera, no real influencer. One character can front hundreds of ads for different products.",
+      steps: [
+        "Find a good UGC video to use as a reference (the performance/camera work you want to copy).",
+        "Generate your own character from scratch using the character prompt below.",
+        "Upload your character image + the reference video and run the video-generation prompt.",
+        "Reuse the same character across products — one identity, hundreds of UGC ads.",
+      ],
+      prompts: [
+        { label: "Character generation prompt",
+          text: "Hyper-realistic iPhone selfie of a young woman wearing a black and white striped outfit. Long dark wavy hair, natural makeup, realistic skin texture and a cheerful facial expression. One arm extended toward the camera, clean white background, natural lighting. Authentic smartphone photography." },
+        { label: "UGC video recreation prompt ({video1} = reference video, {image1} = your character)",
+          text: "Create a hyper-realistic 9:16 UGC video that recreates {video1} as closely as possible, replacing the original creator with the woman from {image1}.\n\nUse {image1} only for character identity. Keep her exact face, hair, skin tone, body proportions and outfit.\n\nUse {video1} for everything else: product interaction, hand gestures, facial expressions, body movements, camera angles, environment, lighting and timing.\n\nMatch the original performance and camera behavior as closely as possible.\n\nKeep natural reactions, realistic skin texture and authentic smartphone imperfections.\n\nAvoid identity drift, facial distortion, broken anatomy and unrealistic product interaction." },
+      ],
+      tags: ["AI video", "UGC", "no-filming", "reusable character"],
+    },
+  ];
+
+  function renderUgcIdeas() {
+    const wrap = $("#ugc-ideas");
+    if (!wrap) return;
+    wrap.innerHTML = "";
+    UGC_IDEAS.forEach((idea) => {
+      const card = el("div", "card");
+      card.style.marginBottom = "14px";
+      const h = el("h2", null, idea.title);
+      card.appendChild(h);
+      const meta = el("div", "muted",
+        `Source: ${idea.source.name} (${idea.source.handle}) · posted ${idea.source.date} · added to repo ${idea.added} · `);
+      const a = el("a", null, "view original post");
+      a.href = idea.source.url; a.target = "_blank"; a.rel = "noopener";
+      meta.appendChild(a);
+      card.appendChild(meta);
+      card.appendChild(el("p", null, idea.summary));
+      if (idea.steps && idea.steps.length) {
+        card.appendChild(el("h3", null, "How to do it"));
+        const ol = el("ol");
+        idea.steps.forEach((s) => ol.appendChild(el("li", null, s)));
+        card.appendChild(ol);
+      }
+      (idea.prompts || []).forEach((p) => {
+        const ph = el("h3", null, p.label);
+        card.appendChild(ph);
+        const pre = el("pre", null, p.text);
+        pre.style.whiteSpace = "pre-wrap";
+        pre.style.background = "var(--panel2)";
+        pre.style.padding = "10px 12px";
+        pre.style.borderRadius = "8px";
+        pre.style.fontSize = "13px";
+        card.appendChild(pre);
+        const btn = el("button", "btn sm", "Copy prompt");
+        btn.onclick = () => {
+          navigator.clipboard.writeText(p.text).then(() => { btn.textContent = "Copied ✓"; setTimeout(() => (btn.textContent = "Copy prompt"), 1500); });
+        };
+        card.appendChild(btn);
+      });
+      if (idea.tags && idea.tags.length) {
+        const tg = el("div", "muted", idea.tags.map((t) => "#" + t).join("  "));
+        tg.style.marginTop = "8px";
+        card.appendChild(tg);
+      }
+      wrap.appendChild(card);
+    });
+  }
+  renderUgcIdeas();
+
   // ---- start ----
   function startApp() {
     onSnap("leads", renderLeads);
