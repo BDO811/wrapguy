@@ -20,9 +20,12 @@
   // ---- auth ----
   const provider = new fb.auth.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: "select_account" });
-  $("#gsignin").onclick = () => auth.signInWithPopup(provider).catch((e) => {
+  $("#gsignin").onclick = () => auth.signInWithRedirect(provider).catch((e) => {
     const le = $("#loginerr"); le.textContent = e.message; le.style.display = "block";
   });
+  // handle return from redirect (compat SDK resolves on page load)
+  auth.getRedirectResult().then((r) => { if (r && r.user) console.log("redirect sign-in ok:", r.user.email); })
+    .catch((e) => { const le = $("#loginerr"); if (le) { le.textContent = e.message; le.style.display = "block"; } });
   $("#signout").onclick = () => auth.signOut();
 
   auth.onAuthStateChanged((user) => {
