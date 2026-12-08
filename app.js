@@ -41,7 +41,7 @@
   });
 
   // ---- navigation ----
-  const views = ["overview", "ads", "leads", "content"];
+  const views = ["overview", "ads", "leads", "content", "os"];
   document.querySelectorAll(".navitem[data-view]").forEach((b) => {
     b.onclick = () => {
       document.querySelectorAll(".navitem[data-view]").forEach((x) => x.classList.remove("active"));

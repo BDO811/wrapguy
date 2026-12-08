@@ -107,6 +107,7 @@ td textarea{resize:vertical;min-height:30px}
     <button class="navitem" data-view="leads">Marketing · Leads &amp; Spend</button>
     <button class="navitem" data-view="content">Marketing · IG Content</button>
     <button class="navitem" data-view="ugc">Marketing · UGC Ideas<span class="dot"></span></button>
+    <button class="navitem" data-view="os">Company OS<span class="dot"></span></button>
     <button class="navitem soon">Operations · soon</button>
     <button class="navitem soon">Finance · soon</button>
     <button class="navitem soon">Sales · soon</button>
@@ -195,6 +196,42 @@ td textarea{resize:vertical;min-height:30px}
     <h1>Marketing Agent — UGC Video Ideas</h1>
     <div class="sub">Repository of UGC / video ideas to execute later. Each entry: source, steps, ready-to-use prompts. Add new ideas at the bottom of the UGC_IDEAS list in app.js.</div>
     <div id="ugc-ideas"></div>
+  </section>
+
+  <!-- COMPANY OS -->
+  <section id="view-os" style="display:none">
+    <h1>Company OS — Agent Setup</h1>
+    <div class="sub">One context file + four specialist agents, per the Company OS playbook. Files live in the repo under <code>company-os/</code>.</div>
+
+    <div class="card">
+      <h2>00 · Company OS <span class="muted">(core context — paste into Claude.ai project)</span></h2>
+      <p class="muted">The single source of truth every agent inherits: <strong>Company</strong> (San Antonio wrap/PPF/tint shop, quote in 2 min via DM "QUOTE"), <strong>Offer</strong> (color-change wraps, PPF, tint, fleet/commercial wraps), <strong>ICP</strong> (metro owners 21–55, new/used vehicle buyers and local fleets), <strong>Voice</strong> (punchy, honest, Texan), <strong>Non-negotiables</strong> (no quotes without seeing the vehicle, honest PPF-vs-vinyl advice, no corporate-speak), and the 7-step quote → install → review process.</p>
+    </div>
+
+    <div class="card">
+      <h2>01 · Researcher</h2>
+      <p class="muted">Market intelligence, competitor tracking, lead research. Output format: KEY FINDING → EVIDENCE → SOURCE → WHY IT MATTERS. Flags unverified findings; never pads. Biased toward San Antonio auto market, Texas truck/SUV behavior, and wrap/PPF pricing signals.</p>
+    </div>
+
+    <div class="card">
+      <h2>02 · Writer</h2>
+      <p class="muted">All external content in the owner's real voice — IG captions, reels scripts, carousels, DM replies, ad copy. Short sentences (≤20 words), no fluff openings, no AI-isms. Voice calibrated from real WrapGuy posts.</p>
+    </div>
+
+    <div class="card">
+      <h2>03 · Closer</h2>
+      <p class="muted">Converts interested prospects: one-page proposals (scope/timeline/investment), objection handling without arguing (acknowledge, redirect, one option), and day 1 / 3 / 7 follow-up cadence — confirm, add value, direct yes/no.</p>
+    </div>
+
+    <div class="card">
+      <h2>04 · Operator</h2>
+      <p class="muted">Internal ops: SOPs, project tracking (status → next action → owner), decision frameworks, and the Monday weekly review. Tracks install slots, deposits, review collection, and ad-campaign health.</p>
+    </div>
+
+    <div class="card">
+      <h2>How they run as one system</h2>
+      <p class="muted">Researcher finds the intelligence → Writer turns it into content or copy → Closer converts the interested → Operator keeps it all organized. The Company OS file is written once and never re-explained: every agent session already knows the offer, the voice, and the process.</p>
+    </div>
   </section>
 </main>
 </div></div>
