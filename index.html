@@ -1,250 +1,648 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WrapGuy — Company Dashboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Valhalla Auto Spa | Detailing, PPF and Ceramic Coatings, Niagara to the GTA</title>
+<meta name="description" content="Paint correction, Feynlab and Gyeon ceramic coatings, STEK paint protection film and wraps, for owners from Niagara to the GTA.">
+<link rel="canonical" href="/"><script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N77KPLDB"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutomotiveBusiness", "name": "Valhalla Auto Spa", "url": "/", "telephone": "+1-905-327-0383", "email": "greg@valhallaautospa.com", "image": "/img/p-ceramic.jpg", "logo": "/img/logo.webp", "address": {"@type": "PostalAddress", "streetAddress": "5570 S Service Rd", "addressLocality": "Lincoln", "addressRegion": "ON", "postalCode": "L3J 1R3", "addressCountry": "CA"}, "sameAs": ["https://www.instagram.com/valhallaautospa", "https://www.facebook.com/valhallaautospa/"]}</script><meta property="og:type" content="website"><meta property="og:url" content="/"><meta property="og:title" content="Valhalla Auto Spa | Detailing, PPF and Ceramic Coatings, Niagara to the GTA"><meta property="og:description" content="Paint correction, Feynlab and Gyeon ceramic coatings, STEK paint protection film and wraps, for owners from Niagara to the GTA."><meta property="og:image" content="/img/p-ceramic.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#05070a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0b0e14; --panel:#12161f; --panel2:#171c28; --line:#232a3a;
-  --text:#e8ecf4; --muted:#8b94a7; --gold:#f0b429; --gold-dim:#8a6a1c;
-  --green:#3fb96f; --red:#e5534b; --blue:#58a6ff;
-}
+:root{--bg:#05070a;--ink:#eef2f6;--dim:#8d97a3;--line:rgba(255,255,255,.1);--ice:#7cc4ff;--glass:rgba(10,14,20,.58)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-a{color:var(--blue);text-decoration:none}
-button{font:inherit;cursor:pointer}
-input,select,textarea{font:inherit;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 8px}
-input:focus,select:focus,textarea:focus{outline:1px solid var(--gold-dim)}
-/* login */
-#login{display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:18px}
-#login .brand{font-size:34px;font-weight:800;letter-spacing:2px}
-#login .brand span{color:var(--gold)}
-#login p{color:var(--muted)}
-.gbtn{display:flex;align-items:center;gap:10px;background:#fff;color:#111;border:none;border-radius:8px;padding:10px 22px;font-weight:600;font-size:15px}
-.gbtn svg{width:18px;height:18px}
-/* layout */
-#app{display:none}
-.layout{display:flex;min-height:100vh}
-aside{width:230px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column}
-.logo{font-size:20px;font-weight:800;letter-spacing:1.5px;padding:0 10px 4px}
-.logo span{color:var(--gold)}
-.logo-sub{color:var(--muted);font-size:11px;padding:0 10px 18px}
-.navgroup{margin-top:14px}
-.navgroup h4{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:0 10px 6px}
-.navitem{display:block;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:7px 10px;border-radius:6px;margin-bottom:2px}
-.navitem:hover{background:var(--panel2)}
-.navitem.active{background:var(--panel2);color:var(--gold);font-weight:600}
-.navitem.soon{color:#525b6e;cursor:default}
-.navitem.soon:hover{background:none}
-.navitem .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-left:6px;vertical-align:middle}
-aside .user{margin-top:auto;padding:10px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-aside .user button{background:none;border:none;color:var(--muted);text-decoration:underline;padding:0;margin-top:4px}
-main{flex:1;padding:26px 30px;max-width:1200px}
-h1{font-size:22px;margin-bottom:4px}
-.sub{color:var(--muted);margin-bottom:22px}
-/* cards + tables */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
-.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.kpi .v{font-size:24px;font-weight:700;margin-top:2px}
-.kpi .l{color:var(--muted);font-size:12px}
-.kpi .v.good{color:var(--green)} .kpi .v.bad{color:var(--red)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
-.card h2{font-size:16px;margin-bottom:10px}
-.card h3{font-size:14px;margin:14px 0 6px;color:var(--gold)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{color:var(--muted);text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
-td{padding:7px 8px;border-bottom:1px solid #1a2030;vertical-align:top}
-tr:hover td{background:#141926}
-td input,td select,td textarea{width:100%;border-color:transparent;background:transparent;padding:4px 6px}
-td input:hover,td select:hover,td textarea:hover{border-color:var(--line);background:var(--panel2)}
-td textarea{resize:vertical;min-height:30px}
-.chip{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid var(--line)}
-.chip.new{color:var(--blue);border-color:var(--blue)} .chip.contacted{color:var(--gold);border-color:var(--gold-dim)}
-.chip.quoted{color:#c792ea;border-color:#c792ea} .chip.won{color:var(--green);border-color:var(--green)}
-.chip.lost{color:var(--red);border-color:var(--red)} .chip.idea{color:var(--muted)}
-.chip.scripted{color:var(--blue)} .chip.shot{color:#c792ea} .chip.scheduled{color:var(--gold)} .chip.posted{color:var(--green)}
-.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 14px}
-.btn:hover{border-color:var(--gold-dim)}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#111;font-weight:700}
-.btn.sm{padding:2px 9px;font-size:12px}
-.btn.danger{color:var(--red)}
-.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
-.muted{color:var(--muted)}
-/* playbook */
-.play{max-width:860px}
-.play h2{color:var(--gold);margin:18px 0 8px;font-size:15px}
-.play ul{margin:6px 0 6px 20px}
-.play li{margin-bottom:5px}
-.play .note{background:var(--panel2);border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;color:#cdd4e0}
-.err{background:#3a1518;border:1px solid var(--red);color:#f0a8a4;padding:10px 14px;border-radius:8px;margin:12px 0;display:none}
-@media(max-width:800px){.layout{flex-direction:column}aside{width:100%;border-right:none;border-bottom:1px solid var(--line)}main{padding:18px}}
+html{background:var(--bg);color:var(--ink);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.hd{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+.eb{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ice)}
+.wrap{width:min(1200px,100% - 32px);margin:0 auto}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:.5em;padding:.8em 1.4em;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:.88rem;letter-spacing:.06em;transition:background .2s,border-color .2s;cursor:pointer;background:transparent}
+.pill:hover{border-color:rgba(255,255,255,.35)}
+.pill.fill{background:var(--ink);color:#05070a;border-color:var(--ink)}
+.pill.fill:hover{background:#fff}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+
+/* nav */
+.hdr{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px max(16px,3vw);background:linear-gradient(#05070acc,#05070a00)}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Barlow Condensed";font-weight:700;font-size:1.3rem;letter-spacing:.22em;text-transform:uppercase;line-height:1}
+.logo i{width:26px;height:26px;border:1.5px solid var(--ink);transform:rotate(45deg);display:grid;place-items:center}
+.logo i::after{content:"V";transform:rotate(-45deg);font-style:normal;font-size:.8rem;letter-spacing:0}
+.logo small{display:block;font:500 .58rem/1.4 Inter;letter-spacing:.34em;color:var(--dim)}
+.nav{display:flex;gap:24px;white-space:nowrap;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.nav a:hover{color:var(--ink)}
+.hdr .pill{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;padding:.75em 1.3em}
+@media(max-width:1180px){.hdr{flex-wrap:wrap;row-gap:10px}.nav{order:3;width:100%;gap:22px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding-bottom:2px}}
+html{scroll-behavior:smooth}section[id]{scroll-margin-top:0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* restore hero: scroll scrubs the wash, the camera never moves */
+.restore{position:relative;height:420vh}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.intro{height:520vh}.garage{height:380vh}
+.stick canvas,.stick img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stick::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#05070a80 0,#05070a00 28%,#05070a00 62%,#05070ae6 100%);pointer-events:none}
+.beat{position:absolute;z-index:2;left:max(16px,4vw);right:16px;bottom:11vh;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s;pointer-events:none}
+.beat.on{opacity:1;transform:none;pointer-events:auto}
+.beat h1,.beat h2{font-weight:800;font-size:clamp(3.4rem,11vw,10rem);line-height:.86;letter-spacing:-.005em}
+.beat p{color:#c9d1da;max-width:32em;margin-top:14px}
+.stats{display:flex;gap:28px;margin-top:20px;flex-wrap:wrap}
+.stats div{font-family:"Barlow Condensed";font-weight:700;font-size:1.5rem;line-height:1}
+.stats small{display:block;font:500 .64rem/1.6 Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.beat .cta{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.hint{position:absolute;z-index:2;right:max(16px,4vw);bottom:11vh;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);writing-mode:vertical-rl;transition:opacity .4s}
+.bar{position:absolute;z-index:3;left:0;bottom:0;height:2px;background:var(--ice);width:0}
+
+/* hero and garage copy sits left and mid-height like the reference; the giant bottom type is for the later films */
+.beat.l{bottom:auto;top:50%;transform:translateY(calc(-50% + 18px));max-width:min(30rem,40vw)}
+.beat.l.on{transform:translateY(-50%)}
+.beat.l{text-shadow:0 1px 18px #05070a,0 0 4px #05070a}.beat.l .pill{text-shadow:none}
+.beat.l h1,.beat.l h2{font-size:clamp(2.6rem,4.6vw,4.6rem);line-height:.92}
+.streak{position:relative;height:170vh}
+.streak .stick::after{display:none}
+@media(min-width:1201px){.intro .beat.l{max-width:min(21rem,23vw)}.intro .stick::before{content:"";position:absolute;z-index:1;inset:0 62% 0 0;background:linear-gradient(90deg,#05070ab3,#05070a00);pointer-events:none}}
+.streak h2{position:absolute;inset:0;z-index:2;display:grid;place-items:center;text-align:center;color:#0b1220;font-size:clamp(2.6rem,7vw,6rem);line-height:.92}
+
+/* chooser: the last beat of the intro, buttons sit under the bike and the car */
+.beat.pick{inset:0;transform:none}
+.pick h2{position:absolute;left:0;right:0;top:15vh;text-align:center;font-size:clamp(2rem,3.6vw,3.6rem);line-height:1}
+.hs{position:absolute;bottom:13vh;transform:translateX(-50%);display:grid;justify-items:center;gap:10px}
+.hs b{font:700 1.5rem/1 "Barlow Condensed";letter-spacing:.2em;text-transform:uppercase}
+.hs div{display:flex;gap:8px}.hs .pill{text-transform:uppercase;letter-spacing:.1em;font-size:.72rem}
+.hs .pill{background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hs .pill:hover{background:var(--ink);color:#05070a}
+.hs.bike{left:27%}.hs.car{left:69%}
+
+/* phone: the film is a band at the top and the copy sits under it on black, as in the reference */
+/* tablets and small laptops: copy drops to the bottom so it never sits on the car */
+@media(min-width:701px) and (max-width:1200px){.beat.l,.beat.l.on{top:auto;bottom:7vh;max-width:min(34rem,70vw)}.beat.l{transform:translateY(18px)}.beat.l.on{transform:none}}
+@media(max-width:700px){.scrub{--top:92px;--band:min(108vw,47svh,calc(100svh - 360px))}
+  .scrub .stick canvas,.scrub .stick img{top:var(--top);height:var(--band);bottom:auto}
+  .scrub .stick::after{top:var(--top);height:var(--band);bottom:auto;background:linear-gradient(180deg,#05070a 0,#05070a00 14%,#05070a00 76%,#05070a 100%)}
+  .scrub .beat,.scrub .beat.l{top:calc(var(--top) + var(--band) - 4px);bottom:auto;left:16px;right:16px;max-width:none;transform:translateY(14px)}
+  .scrub .beat.on{transform:none}
+  .beat.l h1,.beat.l h2{font-size:clamp(2.3rem,10.5vw,3.2rem)}
+  .scrub .beat.pick{display:grid;gap:12px;align-content:start}
+  .pick h2{position:static;text-align:left;font-size:1.9rem}
+  .hs{position:static;transform:none;grid-template-columns:52px 1fr;justify-items:start;align-items:center;gap:8px}.hs b{font-size:1.05rem}.hs .pill{padding:.65em .95em}
+  .hs div{flex-wrap:wrap;gap:6px}.hs .pill{padding:.6em .8em;font-size:.64rem}}
+
+/* studio: PPF coverage and colour change on the same car in the same room */
+.studio .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s,transform 1s cubic-bezier(.3,.7,.2,1)}
+@media(max-width:900px){.studio .stage{overflow:hidden}#studio .cap{background:#05070a}}
+@media(prefers-reduced-motion:reduce){.studio .stage img{transition:opacity .5s}}
+#sinfo{font-size:.82rem;color:var(--dim);margin:0}@media(min-width:901px){#sinfo{display:none}}
+.studio .stage.glint::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(170,215,255,.3) 50%,transparent 58%);animation:glint 1.1s ease-out both}@keyframes glint{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
+.studio .stage img.on{opacity:1}
+/* camera move from the garage to the chosen vehicle; plays over the stage, then the stills take over */
+#fly{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;opacity:0;pointer-events:none;transition:opacity .6s,transform 4s linear}
+.studio .cap,.spanel{transition:opacity .5s}
+.studio.fly #fly{opacity:1;transition:opacity 0s,transform 4s linear;transform:scale(1.2) translateX(-8.33%)}
+.studio.fly .cap,.studio.fly .spanel{opacity:0}
+@media(min-width:901px){.studio .stage img,#spin{transform:scale(1.2) translateX(-8.33%)}}
+/* turntable: the vehicle turns once while the colour changes, then the still takes over */
+#spin{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s;pointer-events:none}#spin.on{opacity:1}
+/* phone: picture on top, title under it, so the words never sit on the vehicle */
+@media(max-width:700px){.intro .beat .cta{display:none}.intro{height:400vh}.garage{height:280vh}.streak{height:105vh}}
+@media(max-width:900px){#studio{scroll-margin-top:100px;overflow:clip}.studio .stage{aspect-ratio:auto!important;padding-top:75vw}.studio .stage img,.studio .stage video,.studio .stage #spin{height:75vw;bottom:auto}#studio .cap{position:relative;left:auto;bottom:auto;padding:10px 16px 8px}#studio .stage{position:sticky;top:100px;z-index:4;background:#05070a}#studio .cap p,#studio .cap .live,#studio .cap h2 br{display:none}#studio .cap h2{font-size:1.5rem;margin:0!important}}
+.spanel{position:absolute;z-index:3;right:max(16px,3vw);top:50%;transform:translateY(-50%);width:340px;padding:18px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;gap:12px}
+@media(max-width:900px){.spanel{position:relative;inset:auto;transform:none;width:auto;margin:12px 16px 24px}}
+.spanel .eb{color:var(--dim)}
+#sveh{width:100%;padding:.75em 1em;border-radius:12px;background:#0b0f15;color:var(--ink);border:1px solid var(--line);font:600 .9rem Inter,sans-serif;cursor:pointer;appearance:none;-webkit-appearance:none;padding-right:2.6em;background:#0b0f15 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8em center/1.25em}
+@media(min-width:901px){.spanel{max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}}
+.spanel .chip{font-size:.78rem;padding:.5em .9em}
+.spanel .pkg{padding:9px 14px;background:#0b0f15cc}.spanel .pkg[aria-checked=false] small{display:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:4px;border-radius:99px;border:1px solid var(--line)}
+.tabs button{border:0;background:transparent;border-radius:99px;padding:.65em .4em;font-size:.78rem;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#05070a}
+.sw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);cursor:pointer;background:var(--c)}
+.sw button[aria-checked=true]{border-color:var(--ink);box-shadow:0 0 0 3px #ffffff33}
+.sw span{font-size:.82rem;color:var(--dim);margin-left:4px}
+.sprice small{display:block;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.sprice b{display:block;font:700 2.6rem/1 "Barlow Condensed"}
+[hidden]{display:none!important}
+dialog{margin:auto;background:#0e131b;color:var(--ink);border:1px solid #2a3442;border-radius:20px;padding:26px;width:min(480px,calc(100% - 32px))}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog h3{font:700 2rem/1 "Barlow Condensed";text-transform:uppercase}
+dialog .qs{color:var(--dim);font-size:.9rem;margin:6px 0 16px}
+dialog .row{display:flex;gap:8px;margin-top:6px}
+#cd{width:min(1100px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:20px}#cd[open]{display:flex;flex-direction:column}
+#cd .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}#cd input{flex:1;min-width:180px}
+#cgrid{overflow:auto;flex:1;min-height:0;grid-auto-rows:max-content;align-content:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px;overscroll-behavior:contain}
+#cgrid button{border:1px solid var(--line);background:#0b0f15;border-radius:10px;padding:0 0 8px;cursor:pointer;text-align:left;overflow:hidden;font-size:.74rem;line-height:1.25}
+#cgrid button:hover,#cgrid button:focus-visible{border-color:var(--ink)}#cgrid img{width:100%;aspect-ratio:6/5;display:block;background:#1a2029}#cgrid b,#cgrid small{display:block;padding:0 8px}#cgrid b{margin-top:6px}#cgrid small{color:var(--dim)}
+#film{position:absolute;right:16px;bottom:20px;z-index:3;display:grid;grid-template-columns:52px auto;align-items:center;column-gap:9px;padding-right:11px;max-width:230px;border-radius:10px;overflow:hidden;border:1px solid #2a3442;background:#0e131bd9;font-size:.68rem;line-height:1.25}
+#film[hidden]{display:none}#film img{position:static;opacity:1;transform:none;grid-row:1/3;width:52px;height:44px;object-fit:cover;display:block}#film b{align-self:end}#film small{align-self:start;color:var(--dim)}
+@media(min-width:901px) and (max-height:899px){#film{right:284px}}
+@media(max-width:900px){#film{right:8px;bottom:auto;top:calc(75vw - 46px);grid-template-columns:40px auto;font-size:.62rem}#film img{width:40px;height:36px}}
+#styp{gap:6px;margin-top:12px}#styp .chip{padding:5px 10px;font-size:.7rem}#styp[hidden]{display:none}#styp .chip small{display:inline;letter-spacing:0;margin-left:3px}
+#sall .pre{border-color:#ffffffb0}#sall{gap:7px;margin-top:8px;max-height:198px;overflow-y:auto;padding:4px;scrollbar-width:thin}#sall button{width:30px;height:30px;border-width:1px}@media(max-width:900px){#sall{max-height:122px}}
+#call{margin-top:12px;width:100%}
+@media(min-width:901px){#studio .cap{bottom:5vh;max-width:330px}#studio .cap h2{font-size:clamp(1.5rem,2.3vw,2.3rem)}#studio .cap h2 br{display:none}#studio .cap p{font-size:.8rem;margin-top:6px}
+  .spanel{width:252px;right:16px;padding:14px;gap:9px}.spanel #sveh{padding:.6em .8em;font-size:.82rem}.spanel .tabs button{font-size:.7rem;padding:.6em .2em}#sall{gap:6px}#sall button{width:26px;height:26px}#styp .chip{font-size:.66rem;padding:4px 8px}#call{font-size:.72rem;padding:.7em 1em}}
+@media(min-width:901px) and (max-height:899px){#sall{max-height:125px}}
+
+/* manifesto */
+.mani{padding:150px 0 130px}
+.mani p.big{font-family:"Barlow Condensed";font-weight:500;font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.04;max-width:20em}
+.mani p.big em{font-style:normal;color:var(--dim)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:80px;border-top:1px solid var(--line);padding-top:28px}
+.nums b{display:block;font-family:"Barlow Condensed";font-weight:700;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1}
+.nums span{font-size:.85rem;color:var(--dim)}
+@media(max-width:640px){.nums{grid-template-columns:1fr}}
+
+/* process viewer */
+.proc{position:relative;height:100svh;min-height:600px;overflow:hidden;background:#000}
+.proc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.proc video.on{opacity:1}
+.proc::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#05070acc 0,#05070a00 50%),linear-gradient(0deg,#05070acc 0,#05070a00 40%);pointer-events:none}
+.proc .cap{position:absolute;z-index:2;left:max(16px,4vw);bottom:9vh;max-width:620px}
+.proc .cap h2{font-weight:800;font-size:clamp(2.8rem,7vw,6rem)}
+.proc .cap p{color:#c9d1da;margin-top:10px;max-width:30em}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;padding:.5em 1em;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff4d4d;box-shadow:0 0 0 3px #ff4d4d33}
+.views{position:absolute;z-index:3;right:max(16px,3vw);top:50%;transform:translateY(-50%);width:300px;padding:16px;border-radius:18px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.views h3{font:600 1.05rem Inter;margin:4px 0 12px}
+.views button{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:7px;border-radius:12px;border:1px solid transparent;background:transparent;cursor:pointer;transition:background .2s,border-color .2s}
+.views button img{width:64px;height:40px;object-fit:cover;border-radius:7px}
+.views button b{display:block;font-size:.86rem;font-weight:600}
+.views button small{font-size:.7rem;color:var(--dim);letter-spacing:.08em}
+.views button:hover{background:#ffffff0d}
+.views button[aria-pressed=true]{background:#ffffff14;border-color:var(--line)}
+.views .tick{height:2px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}
+.views .tick i{display:block;height:100%;width:0;background:var(--ice)}
+@media(max-width:900px){.proc{height:auto;min-height:0}.proc .stage{position:relative;aspect-ratio:4/5}.proc .cap{bottom:24px}.views{position:relative;inset:auto;transform:none;width:auto;margin:12px 16px 0;border-radius:16px}.views .list{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}.views button{grid-template-columns:1fr;min-width:118px}.views button img{width:100%;height:60px}}
+@media(min-width:901px){.proc .stage{position:absolute;inset:0}}
+
+/* sections */
+section.blk{padding:120px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px}
+.sh h2{font-size:clamp(2.4rem,5.4vw,4.4rem);margin-top:.3em}
+.sh p{color:var(--dim);max-width:30em}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:1px solid var(--line)}
+.svc article{padding:28px 24px 32px 0;border-bottom:1px solid var(--line)}
+.svc .n{font:500 .75rem Inter;color:var(--dim)}
+.svc h3{font-size:1.9rem;margin:.4em 0 .3em}
+.svc p{color:var(--dim);font-size:.92rem;max-width:26em}
+.svc .from{margin-top:12px;font-size:.85rem;color:var(--ink)}
+
+/* booking */
+.build{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+@media(max-width:900px){.build{grid-template-columns:1fr}}
+.step{margin-bottom:30px}
+.step .eb{color:var(--dim);margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font-size:.86rem;background:transparent;border:1px solid var(--line);border-radius:99px;padding:.6em 1.1em;cursor:pointer;transition:all .2s}
+.chip:hover{border-color:rgba(255,255,255,.35)}
+.chip[aria-checked=true]{background:var(--ink);color:#05070a;border-color:var(--ink)}
+.chip small{display:block;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.day{border-radius:14px;padding:.55em 1em;text-align:center;line-height:1.25}
+.pkgs{display:grid;gap:10px}
+.pkg{display:grid;grid-template-columns:1fr auto;gap:4px 16px;text-align:left;background:#0b0f15;border:1px solid var(--line);border-radius:14px;padding:16px 18px;cursor:pointer;transition:border-color .2s,background .2s}
+.pkg:hover{border-color:rgba(255,255,255,.3)}
+.pkg[aria-checked=true]{border-color:var(--ice);background:#0c1622}
+.pkg b{font-weight:600}
+.pkg .pr{font-family:"Barlow Condensed";font-size:1.4rem;font-weight:700}
+.pkg small{grid-column:1/-1;color:var(--dim);font-size:.82rem}
+.sum{position:sticky;top:90px;border:1px solid var(--line);border-radius:20px;padding:26px;background:#090c11}
+.sum .big{font-family:"Barlow Condensed";font-weight:700;font-size:3.4rem;line-height:1}
+.sum .rows{margin:16px 0 20px;display:grid;gap:6px;font-size:.88rem;color:var(--dim)}
+.sum .rows span{color:var(--ink)}
+form{display:grid;gap:10px}
+label{font-size:.75rem;color:var(--dim);letter-spacing:.06em}
+input,textarea{width:100%;font:inherit;font-size:.95rem;color:var(--ink);background:#05070a;border:1px solid var(--line);border-radius:10px;padding:.75em .9em}
+input:focus,textarea:focus{outline:none;border-color:var(--ice)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{font-size:.75rem;color:var(--dim)}
+.done{display:none;text-align:left}
+.done h3{font-family:"Barlow Condensed";font-size:2.4rem;text-transform:uppercase;line-height:1}
+.done p{color:var(--dim);margin-top:8px;font-size:.92rem}
+.sum.ok form{display:none}.sum.ok .done{display:block}
+
+/* owner toast */
+.toast{position:fixed;z-index:50;right:max(16px,2vw);bottom:calc(20px + env(safe-area-inset-bottom));width:min(360px,calc(100% - 32px));padding:16px 18px;border-radius:16px;background:#0e131b;border:1px solid #2a3442;box-shadow:0 24px 60px #000a;transform:translateY(140%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.9,.2,1),visibility 0s .6s}
+.toast.on{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.toast .eb{font-size:.6rem;color:var(--dim)}
+.toast b{display:block;font-size:1rem;margin:4px 0 8px}
+.toast dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.8rem}
+.toast dt{color:var(--dim)}
+.toast button{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--dim);cursor:pointer;font-size:1.1rem}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gal figure{position:relative;overflow:hidden;border-radius:10px;aspect-ratio:4/3;background:#0b0f15}
+.gal figure:nth-child(5n+1){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05);transition:transform .6s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figure{cursor:pointer}.gal figcaption{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;gap:8px;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 8px #000}.gal small{opacity:.8}
+#lb{width:min(1400px,calc(100% - 16px));padding:10px;background:#05070a}#lb img{display:block;width:100%;height:auto;max-height:calc(100dvh - 120px);object-fit:contain;border-radius:12px}
+#lbp,#lbn{position:absolute;top:calc(50% - 30px);width:48px;height:48px;border-radius:50%;background:#000a;color:#fff;border:1px solid #fff4;font-size:1.6rem;line-height:1;cursor:pointer}#lbp{left:18px}#lbn{right:18px}#lb .row{justify-content:space-between;align-items:center;margin-top:10px}#lbc{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr}.gal figure:nth-child(5n+1){grid-column:span 2;grid-row:auto;aspect-ratio:16/10}}
+
+/* contact */
+.ct{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:end;border-top:1px solid var(--line);padding-top:60px}
+@media(max-width:800px){.ct{grid-template-columns:1fr}}
+.ct h2{font-size:clamp(2.6rem,7vw,5.6rem)}
+.ct dl{display:grid;gap:14px}
+.ct dt{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.ct dd{font-size:1.2rem}
+footer{padding:40px 0 60px;color:var(--dim);font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.mbar{display:none}
+@media(max-width:700px){.beat{bottom:100px}.hint{display:none}.hdr .pill{display:none}.mbar{display:flex;position:fixed;z-index:30;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:8px}.mbar a{flex:1}.toast{bottom:calc(76px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<header class="hdr">
+  <a class="logo" href="#top"><img src="img/logo.webp" alt="Valhalla Auto Spa" width="770" height="250" style="height:58px;width:auto"></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#garage">PPF + Colour</a><a href="#process" data-view="3">Ceramic</a><a href="#process" data-view="0">Detailing</a><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="pill fill" href="#book">Book a detail</a>
+</header>
 
-<div id="login">
-  <div class="brand">WRAP<span>GUY</span></div>
-  <p>Athem Ventures — WrapGuy Dashboard</p>
-  <button class="gbtn" id="gsignin">
-    <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18A10.97 10.97 0 0 0 1 12c0 1.77.43 3.45 1.18 4.94l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
-    Sign in with Google
-  </button>
-  <div class="err" id="loginerr"></div>
-</div>
-
-<div id="app"><div class="layout">
-<aside>
-  <div class="logo">WRAP<span>GUY</span></div>
-  <div class="logo-sub">Athem Ventures</div>
-  <div class="navgroup">
-    <h4>Company</h4>
-    <button class="navitem active" data-view="overview">Overview</button>
-  </div>
-  <div class="navgroup">
-    <h4>Agents</h4>
-    <button class="navitem" data-view="ads">Marketing · IG Ads<span class="dot"></span></button>
-    <button class="navitem" data-view="leads">Marketing · Leads &amp; Spend</button>
-    <button class="navitem" data-view="content">Marketing · IG Content</button>
-    <button class="navitem" data-view="ugc">Marketing · UGC Ideas<span class="dot"></span></button>
-    <button class="navitem" data-view="os">Company OS<span class="dot"></span></button>
-    <button class="navitem soon">Operations · soon</button>
-    <button class="navitem soon">Finance · soon</button>
-    <button class="navitem soon">Sales · soon</button>
-  </div>
-  <div class="user"><span id="uemail"></span><br><button id="signout">Sign out</button></div>
-</aside>
 <main>
-  <div class="err" id="apperr"></div>
-
-  <!-- OVERVIEW -->
-  <section id="view-overview">
-    <h1>Overview</h1>
-    <div class="sub">Company-wide picture. Live data from the Marketing agent below.</div>
-    <div class="kpis" id="kpis"></div>
-    <div class="card"><h2>Recent leads</h2><div id="recent-leads" class="muted">Loading…</div></div>
-    <div class="card"><h2>Content pipeline</h2><div id="recent-content" class="muted">Loading…</div></div>
-  </section>
-
-  <!-- ADS -->
-  <section id="view-ads" style="display:none">
-    <h1>Marketing Agent — Instagram Ads</h1>
-    <div class="sub">Playbook + campaign tracker for the San Antonio wrap shop.</div>
-    <div class="card play" id="playbook">
-      <h2>Setup (one time, desktop)</h2>
-      <ul>
-        <li>Switch the shop Instagram to a <b>Business account</b> (IG app → Settings → Account type).</li>
-        <li>Create a <b>Facebook Page</b> (name/phone/address/hours matching the IG bio) — required for ads.</li>
-        <li>At <b>business.facebook.com</b> create a Business Portfolio; add the Page + Instagram (Settings → Accounts).</li>
-        <li>Billing → add a card → ad account live (USD, timezone America/Chicago).</li>
-        <li>Lead destination: <b>Instagram Instant Form</b> (name + phone in-app, leads land in Meta Leads Center, CSV export) — no website needed. Alternative: IG DM ads.</li>
-      </ul>
-      <div class="note">Ownership trap: an IG account can belong to only one Business Portfolio. If a past freelancer “owns” it, fix that first.</div>
-      <h2>First campaign (in Ads Manager — not the Boost button)</h2>
-      <ul>
-        <li>Objective: <b>Leads</b> · Budget <b>$25–50/day</b> · Radius <b>15–25 mi</b> around the shop · Age 21–55 · Placements: Advantage+.</li>
-        <li>Creative is 80%: vertical 9:16 before/after wrap reveals, hook in first 3 seconds, one clear offer (“Free wrap quote in 2 min” / “$500 off color change”). Run 2–3 versions.</li>
-        <li>Instant form: name, phone, one question (“What vehicle + what service?”).</li>
-        <li>Leave it alone 7–14 days (learning phase). Don’t tweak budgets daily.</li>
-      </ul>
-      <h2>Benchmarks &amp; rules of thumb (2026)</h2>
-      <ul>
-        <li>Meta lead campaigns average <b>~$27/lead</b>; local auto services ~$32–45/lead. $1,000/mo ≈ 20–30 leads.</li>
-        <li>CPL ≤ $40 → raise budget 20% at a time (max every 3 days). CPL &gt; $60 after 2 weeks → fix creative/offer first.</li>
-        <li>Below ~$15/day Meta can’t optimize well.</li>
-        <li>Retarget video engagers (warm, cheap). Lookalike from 100+ leads later.</li>
-        <li>Call/text new leads within the hour; 2–3 follow-ups. Slow follow-up is why shops say “ads didn’t work.”</li>
-      </ul>
-      <h2>Weekly routine (15 min)</h2>
-      <ul>
-        <li>Check spend vs leads in Meta Business Suite → Insights + Leads Center.</li>
-        <li>Kill any ad with CPL &gt; 2× your average. Refresh creatives every 2–3 weeks (ad fatigue).</li>
-        <li>Log spend + leads in the tracker → this page updates the KPIs.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <div class="toolbar"><h2 style="margin:0">Campaign tracker</h2><span style="flex:1"></span><button class="btn sm" id="add-campaign">+ Add campaign</button></div>
-      <table><thead><tr><th>Campaign</th><th>Objective</th><th>Daily budget</th><th>Start</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="campaigns"></tbody></table>
+  <section class="restore intro scrub" id="top" data-dir="seq/hero" data-hd="1" data-n="159" data-n-m="159" aria-label="Valhalla Auto Spa">
+    <div class="stick">
+      <picture><source media="(max-width:700px)" srcset="seq/hero-m/001.webp"><img class="poster" src="seq/hero/001.webp" alt="A mud-covered white Corvette ZR1X and a Ducati Panigale parked side by side in a dark detailing studio"></picture>
+      <canvas aria-hidden="true"></canvas>
+      <div class="beat l" data-a="0" data-b=".12">
+        <p class="eb">Valhalla Auto Spa · Niagara to the GTA</p>
+        <h1 class="hd">Beyond<br>detail.</h1>
+        <p>Detailing, paint protection film and ceramic coatings for cars and motorcycles.</p>
+        <div class="cta"><a class="pill fill" href="#book">Book a detail</a><a class="pill" href="#garage">PPF and colour</a></div>
+      </div>
+      <div class="beat l" data-a=".16" data-b=".34"><h2 class="hd">Hand wash<br>first.</h2><p>Snow foam, soft mitts and a full decontamination before anything touches the paint.</p></div>
+      <div class="beat l" data-a=".38" data-b=".58"><h2 class="hd">Then the paint<br>is polished.</h2><p>Paint thickness is measured first, so every correction is done safely.</p></div>
+      <div class="beat l" data-a=".63" data-b=".8"><h2 class="hd">Bikes get the<br>same bench.</h2><p>Fairings, tank and wheels. Same process as the cars.</p></div>
+      <div class="beat l" data-a=".85" data-b="1.01"><h2 class="hd">Ceramic keeps<br>it there.</h2><p>Feynlab and Gyeon coatings, from 4 to 10 years.</p></div>
+      <p class="hint">Scroll</p>
+      <i class="bar"></i>
     </div>
   </section>
 
-  <!-- LEADS & SPEND -->
-  <section id="view-leads" style="display:none">
-    <h1>Marketing Agent — Leads &amp; Spend</h1>
-    <div class="sub">Log every Meta lead and every dollar of ad spend. KPIs compute automatically.</div>
-    <div class="kpis" id="leadkpis"></div>
-    <div class="card">
-      <div class="toolbar"><h2 style="margin:0">Leads</h2><span style="flex:1"></span><button class="btn sm" id="add-lead">+ Add lead</button></div>
-      <table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Vehicle</th><th>Service</th><th>Source</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="leads"></tbody></table>
-    </div>
-    <div class="card">
-      <div class="toolbar"><h2 style="margin:0">Ad spend</h2><span style="flex:1"></span><button class="btn sm" id="add-spend">+ Add spend</button></div>
-      <table><thead><tr><th>Date</th><th>Item</th><th>Amount</th><th></th></tr></thead><tbody id="spend"></tbody></table>
+  <section class="streak" aria-label="Colour change">
+    <div class="stick"><img src="img/streak.webp" alt="" loading="lazy"><h2 class="hd">Or change<br>the colour.</h2></div>
+  </section>
+
+  <section class="restore garage scrub" id="garage" data-dir="seq/garage" data-hd="1" data-n="97" data-n-m="74" aria-label="Choose what you want to see">
+    <div class="stick">
+      <picture><source media="(max-width:700px)" srcset="seq/garage-m/001.webp"><img class="poster" src="seq/garage/001.webp" alt="A dark detailing studio filled with smoke, two sets of headlights glowing through it" loading="lazy"></picture>
+      <canvas aria-hidden="true"></canvas>
+      <div class="beat l" data-a=".2" data-b=".56">
+        <h2 class="hd">Bring it in.</h2>
+        <p>Tell us what you drive and what you want done. Greg replies with a price.</p>
+        <div class="cta"><button class="pill fill" type="button" data-q="General Enquiry">Ask for a price</button></div>
+      </div>
+      <div class="beat pick" data-a=".66" data-b="1.01">
+        <h2 class="hd">Same car. Same bike. New finish.</h2>
+        <div class="hs bike"><b>Bike</b><div><a class="pill" href="#studio" data-veh="panigale" data-mode="wrap">Wrap</a><a class="pill" href="#studio" data-veh="panigale" data-mode="ppf">PPF</a><a class="pill" href="#process" data-view="3">Ceramic</a><a class="pill" href="#process" data-view="0">Detailing</a></div></div>
+        <div class="hs car"><b>Car</b><div><a class="pill" href="#studio" data-veh="zr1x" data-mode="wrap">Wrap</a><a class="pill" href="#studio" data-veh="zr1x" data-mode="ppf">PPF</a><a class="pill" href="#process" data-view="3">Ceramic</a><a class="pill" href="#process" data-view="0">Detailing</a></div></div>
+      </div>
+      <i class="bar"></i>
     </div>
   </section>
 
-  <!-- CONTENT -->
-  <section id="view-content" style="display:none">
-    <h1>Marketing Agent — Instagram Content</h1>
-    <div class="sub">Content calendar for the shop IG. Edit hooks, captions and status as you post.</div>
-    <div class="toolbar"><span style="flex:1"></span><button class="btn sm" id="seed-content">Load starter content (16 posts)</button><button class="btn sm" id="add-content">+ Add post</button></div>
-    <div class="card">
-      <table><thead><tr><th style="width:70px">When</th><th style="width:80px">Format</th><th>Hook / idea</th><th>Caption + hashtags</th><th style="width:110px">Status</th><th></th></tr></thead><tbody id="content"></tbody></table>
+  <section class="proc studio" id="studio" aria-label="Paint protection film and colour change">
+    <div class="stage"><img alt="" id="sa"><img alt="" id="sb"><video id="spin" muted playsinline preload="none" aria-hidden="true"></video><video id="fly" muted playsinline preload="none" aria-hidden="true"></video><div id="film" hidden><img alt=""><b></b><small></small></div>
+      <div class="cap">
+        <span class="live">The studio</span>
+        <h2 class="hd" id="stitle" style="margin-top:14px"></h2>
+        <p id="stext" aria-live="polite"></p>
+      </div>
+    </div>
+    <aside class="spanel" aria-label="Build your protection">
+      <p class="eb" id="l-sveh">Vehicle</p>
+      <select id="sveh" aria-labelledby="l-sveh"></select>
+      <div class="tabs" role="tablist" aria-label="Service"><button type="button" role="tab" id="t-ppf">PPF</button><button type="button" role="tab" id="t-col">Colour PPF</button><button type="button" role="tab" id="t-wrap">Wrap (PET)</button></div>
+      <div class="pkgs" id="sopts" role="radiogroup" aria-label="PPF package"></div>
+      <div class="chips" id="shl" role="radiogroup" aria-label="Film options" hidden></div>
+      <p id="sinfo" hidden></p>
+      <div class="sw" id="ssw" role="radiogroup" aria-label="Colour"></div>
+      <div class="chips" id="styp" role="radiogroup" aria-label="Film type" hidden></div>
+      <div class="sw" id="sall" role="radiogroup" aria-label="Film colours" hidden></div>
+      <button class="pill" id="call" type="button">Search colours and see the film samples</button>
+      <p class="sprice"><small id="spl"></small><b id="spr"></b></p>
+      <button class="pill fill" id="sq" type="button">Request a quote</button>
+    </aside>
+  </section>
+
+  <section class="mani">
+    <div class="wrap">
+      <p class="eb">Ultra premium paint protection and detailing</p>
+      <p class="big" style="margin-top:18px">Every car starts with a proper hand wash. <em>The paint is measured before it is ever polished.</em> Then it is protected for years.</p>
+      <div class="nums">
+        <div><b>01</b><span>Hand wash and decontamination before anything else</span></div>
+        <div><b>10</b><span>Years, the longest ceramic coating we install</span></div>
+        <div><b>GTA</b><span>Serving owners from Niagara to Toronto</span></div>
+      </div>
     </div>
   </section>
-  <section id="view-ugc" style="display:none">
-    <h1>Marketing Agent — UGC Video Ideas</h1>
-    <div class="sub">Repository of UGC / video ideas to execute later. Each entry: source, steps, ready-to-use prompts. Add new ideas at the bottom of the UGC_IDEAS list in app.js.</div>
-    <div id="ugc-ideas"></div>
+
+  <section class="proc" id="process" aria-label="The process">
+    <div class="stage" id="stage">
+      <div class="cap">
+        <span class="live">The process</span>
+        <h2 class="hd" id="ptitle" style="margin-top:14px">Snow Foam</h2>
+        <p id="ptext"></p>
+      </div>
+    </div>
+    <aside class="views" aria-label="Choose your view">
+      <p class="eb">Explore</p>
+      <h3>Choose your view</h3>
+      <div class="list" id="vlist"></div>
+      <div class="tick"><i id="vtick"></i></div>
+    </aside>
   </section>
 
-  <!-- COMPANY OS -->
-  <section id="view-os" style="display:none">
-    <h1>Company OS — Agent Setup</h1>
-    <div class="sub">One context file + four specialist agents, per the Company OS playbook. Files live in the repo under <code>company-os/</code>.</div>
-
-    <div class="card">
-      <h2>00 · Company OS <span class="muted">(core context — paste into Claude.ai project)</span></h2>
-      <p class="muted">The single source of truth every agent inherits: <strong>Company</strong> (San Antonio wrap/PPF/tint shop, quote in 2 min via DM "QUOTE"), <strong>Offer</strong> (color-change wraps, PPF, tint, fleet/commercial wraps), <strong>ICP</strong> (metro owners 21–55, new/used vehicle buyers and local fleets), <strong>Voice</strong> (punchy, honest, Texan), <strong>Non-negotiables</strong> (no quotes without seeing the vehicle, honest PPF-vs-vinyl advice, no corporate-speak), and the 7-step quote → install → review process.</p>
+  <section class="blk" id="services">
+    <div class="wrap">
+      <div class="sh"><div><p class="eb">Services</p><h2 class="hd">Every finish,<br>done properly</h2></div><p>Every package starts with a proper hand wash and decontamination. Paint thickness is measured before any correction, so it is always done safely.</p></div>
+      <div class="svc">
+        <article><p class="n">01</p><h3 class="hd">Wrap (PET)</h3><p>Full colour change for cars and motorcycles in 3M, KPMF and Aluko film.</p><p class="from">Cars starting at $3,899 · Bikes starting at $1,399</p></article>
+        <article><p class="n">02</p><h3 class="hd">Paint protection film</h3><p>Clear film in STEK, PurePPF and GSWF, from a partial front end to the full car. Custom coverage is quoted.</p><p class="from">Cars starting at $899 · Bikes starting at $899</p></article>
+        <article><p class="n">03</p><h3 class="hd">Colour PPF</h3><p>Protects the paint and changes the colour in one film.</p><p class="from">Cars starting at $5,499 · Bikes starting at $2,899</p></article>
+        <article><p class="n">04</p><h3 class="hd">Windshield PPF</h3><p>EPU film on the windshield.</p><p class="from">$649</p></article>
+        <article><p class="n">05</p><h3 class="hd">Ceramic</h3><p>Feynlab and Gyeon coatings from 4 to 10 years. Every car package includes a complimentary wheel and glass coating.</p><p class="from">Cars starting at $699 · Bikes starting at $499</p></article>
+        <article><p class="n">06</p><h3 class="hd">Paint correction</h3><p>Machine polishing from a single stage to a full stage. Paint thickness is measured first.</p><p class="from">Starting at $350</p></article>
+        <article><p class="n">07</p><h3 class="hd">Detailing</h3><p>Exterior and interior detailing, by vehicle size.</p><p class="from">Starting at $150</p></article>
+        <article><p class="n">08</p><h3 class="hd">Motorcycles</h3><p>Wash, decontamination and a ceramic based sealant, plus every film and coating we do on cars.</p><p class="from">Detailing starting at $300</p></article>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>01 · Researcher</h2>
-      <p class="muted">Market intelligence, competitor tracking, lead research. Output format: KEY FINDING → EVIDENCE → SOURCE → WHY IT MATTERS. Flags unverified findings; never pads. Biased toward San Antonio auto market, Texas truck/SUV behavior, and wrap/PPF pricing signals.</p>
+  <section class="blk" id="book">
+    <div class="wrap">
+      <div class="sh"><div><p class="eb">Book a detail</p><h2 class="hd">Pick it. Book it.<br>No phone tag.</h2></div><p>Choose the vehicle and the work. Greg gets the request with every detail and texts you to set a day.</p></div>
+      <div class="build">
+        <div>
+          <div class="step"><p class="eb" id="l-veh">1 · Your vehicle</p><div class="chips" role="radiogroup" aria-labelledby="l-veh" data-g="veh"></div></div>
+          <div class="step"><p class="eb" id="l-cat">2 · The work</p><div class="chips" role="radiogroup" aria-labelledby="l-cat" data-g="cat"></div></div>
+          <div class="step"><p class="eb" id="l-pkg">3 · Package</p><div class="pkgs" role="radiogroup" aria-labelledby="l-pkg"></div><p class="note" id="pk-note" style="margin-top:12px"></p></div>
+        </div>
+        <aside class="sum" id="sum" aria-live="polite">
+          <p class="eb">Starting at</p>
+          <p class="big" id="price">$—</p>
+          <div class="rows"><div>Vehicle: <span id="s-veh">—</span></div><div>Work: <span id="s-pkg">—</span></div></div>
+          <form id="quote">
+            <div class="grid2"><div><label for="q-year">Year</label><input id="q-year" name="year" inputmode="numeric" maxlength="4" pattern="(19|20)[0-9]{2}" required></div><div><label for="q-make">Make and Model</label><input id="q-make" name="make" required></div></div>
+            <div class="grid2"><div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required></div><div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" required></div></div>
+            <div><label for="q-town">Town or City</label><input id="q-town" name="town" autocomplete="address-level2" required></div>
+            <button class="pill fill" type="submit">Send to Greg</button>
+            <p class="note">Starting prices. Final price depends on size and paint condition.</p>
+          </form>
+          <div class="done"><h3>Sent.</h3><p id="done-t"></p></div>
+        </aside>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>02 · Writer</h2>
-      <p class="muted">All external content in the owner's real voice — IG captions, reels scripts, carousels, DM replies, ad copy. Short sentences (≤20 words), no fluff openings, no AI-isms. Voice calibrated from real WrapGuy posts.</p>
+  <section class="blk" id="work">
+    <div class="wrap">
+      <div class="sh"><div><p class="eb">Portfolio</p><h2 class="hd">Recent<br>work</h2></div><p>A few of the cars Valhalla has taken care of. Tap a car to see more of it.</p></div>
+      <div class="gal" id="gal"></div>
+      <p style="margin-top:22px"><a class="pill" href="https://www.instagram.com/valhallaautospa/" target="_blank" rel="noopener">See the latest work on Instagram · @valhallaautospa</a></p>
     </div>
+  </section>
 
-    <div class="card">
-      <h2>03 · Closer</h2>
-      <p class="muted">Converts interested prospects: one-page proposals (scope/timeline/investment), objection handling without arguing (acknowledge, redirect, one option), and day 1 / 3 / 7 follow-up cadence — confirm, add value, direct yes/no.</p>
-    </div>
 
-    <div class="card">
-      <h2>04 · Operator</h2>
-      <p class="muted">Internal ops: SOPs, project tracking (status → next action → owner), decision frameworks, and the Monday weekly review. Tracks install slots, deposits, review collection, and ad-campaign health.</p>
+  <section class="blk" id="contact">
+    <div class="wrap ct">
+      <div><p class="eb">Contact</p><h2 class="hd">Get in<br>touch</h2></div>
+      <dl>
+        <div><dt>Call or text</dt><dd><a href="tel:+19053270383">905-327-0383</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:greg%40valhallaautospa.com"><span class="__cf_email__" data-cfemail="a0c7d2c5c7e0d6c1ccc8c1ccccc1c1d5d4cfd3d0c18ec3cfcd">[email&#160;protected]</span></a></dd></div>
+        <div><dt>Shop</dt><dd>By appointment only<br><a href="https://www.google.com/maps/search/?api=1&query=5570+S+Service+Rd%2C+Lincoln%2C+ON+L3J+1R3" target="_blank" rel="noopener">5570 S Service Rd, Lincoln, ON L3J 1R3</a></dd></div>
+        <div><dt>Serving</dt><dd>Niagara to the GTA</dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/valhallaautospa/" target="_blank" rel="noopener">@valhallaautospa</a></dd></div>
+        <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/valhallaautospa/" target="_blank" rel="noopener">Valhalla Auto Spa</a></dd></div>
+      </dl>
     </div>
-
-    <div class="card">
-      <h2>How they run as one system</h2>
-      <p class="muted">Researcher finds the intelligence → Writer turns it into content or copy → Closer converts the interested → Operator keeps it all organized. The Company OS file is written once and never re-explained: every agent session already knows the offer, the voice, and the process.</p>
-    </div>
+    <footer class="wrap"><p>© Valhalla Auto Spa</p><p>Website by Rebel Tech</p></footer>
   </section>
 </main>
-</div></div>
+<div class="mbar"><a class="pill fill" href="#book">Book a detail</a><a class="pill" href="tel:+19053270383" style="background:#05070acc">Call</a></div>
+<dialog id="qd" aria-labelledby="qd-h">
+  <form id="qf">
+    <h3 id="qd-h">Request a quote</h3>
+    <p class="qs" id="qsum"></p>
+    <div class="grid2"><div><label for="r-name">Name</label><input id="r-name" name="name" autocomplete="name" required maxlength="80"></div><div><label for="r-phone">Phone</label><input id="r-phone" name="phone" type="tel" autocomplete="tel" required maxlength="24"></div></div>
+    <div><label for="r-email">Email</label><input id="r-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+    <div class="grid2"><div><label for="r-year">Year</label><input id="r-year" name="year" inputmode="numeric" maxlength="4" pattern="(19|20)[0-9]{2}" required></div><div><label for="r-make">Make and Model</label><input id="r-make" name="make" required maxlength="60"></div></div>
+    <div><label for="r-note">Anything Else (optional)</label><textarea id="r-note" name="note" rows="2" maxlength="500"></textarea></div>
+    <div class="row"><button class="pill fill" type="submit">Send Request</button><button class="pill" type="button" id="qx">Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="cd" aria-labelledby="cd-h">
+  <h3 id="cd-h">Choose a colour</h3>
+  <div class="top"><input id="cq" type="search" placeholder="Search a colour or code" aria-label="Search colours"><div class="chips" id="cfin" role="radiogroup" aria-label="Finish"></div><button class="pill" type="button" id="cx">Close</button></div>
+  <div id="cgrid"></div>
+</dialog>
+<dialog id="lb" aria-label="Portfolio photos"><img id="lbi" alt=""><button type="button" id="lbp" aria-label="Previous photo">‹</button><button type="button" id="lbn" aria-label="Next photo">›</button><div class="row"><p id="lbc" aria-live="polite"></p><button class="pill" type="button" id="lbx">Close</button></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <button type="button" aria-label="Close" onclick="this.parentElement.classList.remove('on')">×</button>
+  <p class="eb" id="toast-e">Greg's phone · new booking</p>
+  <b id="toast-t">New booking. Zero phone calls.</b>
+  <dl id="toast-d"></dl>
+</div>
 
-<script>
-window.__WRAPGUY_CFG__ = { firebase: {
-  apiKey: "AIzaSyAQP7_abyuHfhdKyxBuxwLdsWHw61Gkf-E", authDomain: "wealthy-dashboard-3a543.firebaseapp.com", projectId: "wealthy-dashboard-3a543",
-  storageBucket: "wealthy-dashboard-3a543.firebasestorage.app", messagingSenderId: "48394281648", appId: "1:48394281648:web:629c0a9840de381529d175"
-}};
-const ALLOWED = ["amit@amplifierhealth.com","mehta@helix.harvard7.net","troy@amplifierhealth.com"];
-const LEAD_STATUSES = ["new","contacted","quoted","won","lost"];
-const CONTENT_STATUSES = ["idea","scripted","shot","scheduled","posted"];
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const $=s=>document.querySelector(s);
+const small=matchMedia('(max-width:700px)').matches,hd=innerWidth*devicePixelRatio>1400,uhd=innerWidth*devicePixelRatio>2600,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// scroll films: numbered frames drawn to a canvas, so scrubbing never waits on a video decoder (smooth on phones)
+document.querySelectorAll('.scrub').forEach(sec=>{const cv=sec.querySelector('canvas'),ctx=cv.getContext('2d'),poster=sec.querySelector('.poster'),beats=[...sec.querySelectorAll('.beat')],bar=sec.querySelector('.bar'),hint=sec.querySelector('.hint');
+  const n=+(small?sec.dataset.nM:sec.dataset.n),dir=sec.dataset.dir+(small?'-m':hd&&sec.dataset.hd?uhd?'-4k':'-hd':''),fr=[];let cur=0,last=-1,asked=false;
+  // every 8th frame first so a fast scroll always has something close to draw, then the rest
+  function load(){if(asked)return;asked=true;const order=[...Array(n).keys()].sort((a,b)=>(a%8?1:0)-(b%8?1:0)||a-b);
+    order.forEach(i=>{const im=new Image();im.decoding='async';im.src=`${dir}/${String(i+1).padStart(3,'0')}.webp`;fr[i]=im})}
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){load();o.disconnect()}},{rootMargin:'150% 0px'}).observe(sec);
+  const ok=i=>fr[i]&&fr[i].complete&&fr[i].naturalWidth;
+  function draw(i){let j=i;while(j>0&&!ok(j))j--;if(!ok(j)||j===last)return;const im=fr[j];
+    if(cv.width!==im.naturalWidth){cv.width=im.naturalWidth;cv.height=im.naturalHeight}ctx.drawImage(im,0,0);last=j;poster.style.opacity=0}
+  function prog(){const r=sec.getBoundingClientRect(),span=sec.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/span))}
+  function tick(){const p=prog();bar.style.width=(p*100)+'%';if(hint)hint.style.opacity=p>.05?0:1;
+    // phone: copy sits under the film, so a beat holds until the next one starts (no empty black between beats)
+    beats.forEach((b,i)=>b.classList.toggle('on',small?p>=(i?+b.dataset.a:0)&&p<+(beats[i+1]?beats[i+1].dataset.a:2):p>=+b.dataset.a&&p<+b.dataset.b));
+    cur+=(p*(n-1)-cur)*.22;draw(Math.round(cur));requestAnimationFrame(tick)}
+  tick()});
+
+// studio: every state is a still of the same room, so switching is a cross-fade. Prices are Greg's (12-06).
+const studio=(()=>{
+  const V={zr1x:['Corvette ZR1X','blue',['black','grey','green','red']],revuelto:['Lamborghini Revuelto','grey',['black','blue','green','red']],escalade:['Escalade V','black',['grey','blue','green','red']],model3:['Tesla Model 3','white',['black','blue','green','red']],panigale:['Ducati Panigale V4 SP','blue',['black','grey','green','red']],
+    r8gt:['Audi R8','grey',['black','blue','green','red']],gt3rs:['Porsche GT3 RS','white',['black','blue','green','red']],blackwing:['CT5-V Blackwing','black',['grey','blue','green','red']],raptor:['Ford Raptor R','blue',['black','grey','green','red']],zr2:['Silverado ZR2','grey',['black','blue','green','red']],rs5:['Audi RS5','green',['black','grey','blue','red']],pista:['Ferrari 488 Pista','white',['black','blue','green','red']],w1:['McLaren W1','orange',['black','grey','green','red']],
+    m1000rr:['BMW M 1000 RR','white',['black','grey','green','red']],zx10r:['Kawasaki ZX-10R','lime',['black','grey','blue','red']],st798:['Triumph Street Triple 798 RS','blue',['black','grey','green','red']]},BIKES=['panigale','m1000rr','zx10r','st798'];
+  const C={black:['#15171a','Satin black'],grey:['#8b9097','Gloss grey'],blue:['#1463ff','Gloss blue'],green:['#14532d','Forest green'],red:['#a30d14','Candy red'],white:['#f2f2f2','White'],lime:['#6fd02a','Lime green'],orange:['#f58a1f','Papaya orange']};
+  const PPF=[['lights','Headlight PPF',199,'Light Smoke 50% VLT, Medium Smoke 35% VLT or Dark Smoke 20% VLT'],['glass','Windshield PPF',649,'EPU'],['partial','Full Bumper + Partial Front End',899,'Front bumper, partial hood, partial fenders, headlights, mirrors (optional)'],['front','Full Front End',1399,'Front bumper, full hood, full fenders, headlights, mirrors'],['rockers','Full Front End + Rocker Panels',1899,'Front bumper, full hood, full fenders, headlights, mirrors, rocker panels'],['track','Track Pack',2199,'Front bumper, full hood, full fenders, headlights, mirrors, rockers, A-pillars, roof strip'],['full','Full Car',4699,'Every painted panel']] ;
+  // windshield PPF (Greg 12-08): windshield of each car in % of the still, and the EPU film facts from the sheets he sent
+  const WG={zr1x:[43,41.5,57,48.5],revuelto:[42,41.5,58,49],escalade:[41,37.5,56,43.5],model3:[41,39.5,55.5,48],r8gt:[41,40,57.5,48.5],gt3rs:[44,39.5,57,46.5],blackwing:[42.5,39.5,57,47],raptor:[46,33.5,57,41],zr2:[43,33.5,56,41],rs5:[43,39.5,57,48],pista:[42,41,58.5,51],w1:[44,41,60,50]},
+    WS=[['Clarity','92 to 95% light transmittance with haze under 1%, so the film disappears on the glass.'],['Layers','Five layers on the glass: nano hardcoat, self-healing layer, EPU core, UV block layer and optical adhesive.'],['Self-Healing','Micro-scratches vanish with heat. No buffing and no maintenance.'],['UV','More than 99% UV rejection. No yellowing and no degradation, just clear visibility.']];
+  // headlight PPF (Greg 12-08): near headlight of each car as [x0,y0,x1,y1] in % of the still, and the three shades [name, VLT, light kept]
+  const HL={zr1x:[39.5,49.5,51.5,55.5],revuelto:[42,53.5,52,59],escalade:[42,45.8,49.2,50.2],model3:[39.8,52.2,49.8,57.4],r8gt:[41.8,54.2,51,59],gt3rs:[44.2,49.8,50.4,57.8],blackwing:[43.6,50.6,50.4,56],raptor:[45.2,46.8,52,56.8],zr2:[45.8,48.2,51.4,54.8],rs5:[39.8,51.6,50.8,56.8],pista:[44.4,52,54.3,61.2],w1:[42,56,51,61.6]},SH=[['Light Smoke','50% VLT',.66],['Medium Smoke','35% VLT',.46],['Dark Smoke','20% VLT',.28]];
+  const BIKE=[['front','Front End',899,'Nose and front mudguard'],['full','Full Bike',2999,'Every painted panel']];
+  // colour modes share the same stills; only the film and the starting price change [car, bike]
+  const FILM={col:['Colour PPF','Colour PPF protects the paint and changes the colour in one film.',5499,2899],wrap:['Wrap (PET)','Wrap (PET) changes the colour in 3M, KPMF or Aluko film.',3899,1399]};
+  const st={veh:'zr1x',mode:'ppf',pkg:'front',col:null,film:null,shade:0,ws:0},imgs=[$('#sa'),$('#sb')];let top=0;
+  const money=n=>n?'$'+n.toLocaleString('en-CA'):'Quote',bike=()=>BIKES.includes(st.veh),pk=()=>bike()?BIKE:PPF;
+  const file=(veh,mode,pkg,col)=>`img/studio/${uhd?'4k/':hd?'hd/':''}${veh}${mode==='ppf'?'-ppf-'+pkg:col?'-c-'+col:''}.webp`;
+  function show(src){const n=imgs[1-top];if(imgs[top].dataset.s===src)return;n.onload=()=>{n.classList.add('on');imgs[top].classList.remove('on');top=1-top};n.dataset.s=src;n.src=src}
+  // any library film on any vehicle: simulated from the red still (red excess = paint shading, min(G,B) = highlights),
+  // gated by the paint mask img/mask/<veh>.webp. Gains K and the film colours come from work/v10/build.py.
+  // ponytail: a colour simulation, not a render; colour-shift and chrome films show as their average colour.
+  const K={zr1x:2.11,revuelto:2.04,escalade:2.48,model3:2.32,panigale:1.67,r8gt:1.92,gt3rs:2.12,blackwing:2.34,raptor:1.98,zr2:2.14,rs5:2.02,m1000rr:1.67,zx10r:1.58,st798:1.83,pista:2.06,w1:1.69},tints=new Map();
+  const load=u=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=u});
+  const sheen=f=>f[3]!=='matte'?1:/sat|stain/i.test(f[2])?.45:.15;
+  function tint(veh,hex,hs=1){const key=veh+hex+hs;if(!tints.has(key))tints.set(key,(async()=>{
+    const [im,mk]=await Promise.all([load(file(veh,'col',0,'red')),load(`img/mask/${veh}.webp`)]),w=im.naturalWidth,h=im.naturalHeight,cv=Object.assign(document.createElement('canvas'),{width:w,height:h}),x=cv.getContext('2d',{willReadFrequently:true});
+    x.drawImage(mk,0,0,w,h);const m=x.getImageData(0,0,w,h).data;x.drawImage(im,0,0);const d=x.getImageData(0,0,w,h),p=d.data,col=[0,2,4].map(i=>parseInt(hex.substr(i,2),16)/255*K[veh]*1.18),mid=127/(K[veh]*1.18); // matte: shading pulled toward mid-tone, mirror highlights cut
+    // matte / satin (Greg + Jorge 12-08): a matte film has no mirror reflections, only broad soft shading. So the shading is
+    // low-passed inside the paint (blur of e, normalised by the blurred paint area so the edges do not go dark), a little
+    // of the fine detail is kept for panel gaps, contrast is pulled toward mid-tone, and white highlights become a faint sheen.
+    let B;if(hs<1){const t=new ImageData(w,h),q=t.data;for(let i=0;i<p.length;i+=4){const e=p[i]-Math.max(p[i+1],p[i+2]);q[i+3]=255;if(e>0&&m[i]){q[i]=e;q[i+1]=255;q[i+2]=Math.min(p[i+1],p[i+2])}}
+      const c2=Object.assign(document.createElement('canvas'),{width:w,height:h}),x2=c2.getContext('2d',{willReadFrequently:true}),c3=document.createElement('canvas'),x3=c3.getContext('2d');x2.putImageData(t,0,0);
+      for(const f of[6,40]){c3.width=w/f|0;c3.height=h/f|0;x3.drawImage(c2,0,0,c3.width,c3.height);x2.drawImage(c3,0,0,w,h)}B=x2.getImageData(0,0,w,h).data}
+    const keep=hs*.6+.06,con=hs*.7+.32;
+    for(let i=0;i<p.length;i+=4){const r=p[i],g=p[i+1],b=p[i+2],e=r-Math.max(g,b);if(e<=0||!m[i])continue;let s=Math.min(g,b),e2=e;const a=m[i]/255*Math.min(1,e/15);
+      if(B){const n=Math.max(B[i+1],40)/255,eb=B[i]/n,sb=B[i+2]/n;e2=mid+(eb+(e-eb)*keep-mid)*con;s=Math.min(s,14)+Math.min(sb,90)*(.12+hs*.5)}
+      p[i]=r+(s+e2*col[0]-r)*a;p[i+1]=g+(s+e2*col[1]-g)*a;p[i+2]=b+(s+e2*col[2]-b)*a}
+    x.putImageData(d,0,0);return new Promise(y=>cv.toBlob(b=>y(URL.createObjectURL(b)),'image/webp',.9))})());return tints.get(key)}
+  // ponytail: a darkened preview, not a render. Inside the headlight ellipse, whatever does not change between the base still and
+  // the red still is lamp, not paint (blurred so thin paint highlights do not count); lit elements keep some of their glow.
+  function smoke(veh,k){const key=veh+'hl'+k;if(!tints.has(key))tints.set(key,(async()=>{const dir=`img/studio/${small?'hd/':'4k/'}${veh}`;
+    const [im,rd]=await Promise.all([load(dir+'.webp'),load(dir+'-c-red.webp')]),w=im.naturalWidth,h=im.naturalHeight,cv=Object.assign(document.createElement('canvas'),{width:w,height:h}),x=cv.getContext('2d',{willReadFrequently:true});
+    const [a0,b0,a1,b1]=HL[veh],X=a0/100*w|0,Y=b0/100*h|0,bw=(a1-a0)/100*w|0,bh=(b1-b0)/100*h|0,f=SH[k][2];
+    x.drawImage(rd,0,0,w,h);const r=x.getImageData(X,Y,bw,bh).data;x.drawImage(im,0,0);const d=x.getImageData(X,Y,bw,bh),p=d.data,t=new ImageData(bw,bh),q=t.data;
+    for(let o=0;o<p.length;o+=4){q[o]=Math.abs(p[o]-r[o])+Math.abs(p[o+1]-r[o+1])+Math.abs(p[o+2]-r[o+2])>70?255:0;q[o+3]=255}
+    const c2=Object.assign(document.createElement('canvas'),{width:bw,height:bh}),x2=c2.getContext('2d',{willReadFrequently:true}),c3=document.createElement('canvas'),x3=c3.getContext('2d');
+    x2.putImageData(t,0,0);for(const z of[5,20]){c3.width=bw/z|0||1;c3.height=bh/z|0||1;x3.drawImage(c2,0,0,c3.width,c3.height);x2.drawImage(c3,0,0,bw,bh)}const m=x2.getImageData(0,0,bw,bh).data;
+    for(let j=0;j<bh;j++)for(let i=0;i<bw;i++){const u=(i/bw-.5)*2,v=(j/bh-.5)*2,o=(j*bw+i)*4,a=Math.min(1,Math.max(0,(1.15-u*u-v*v)*5))*Math.min(1,Math.max(0,(150-m[o])/70)),
+      gm=1+(1/f-1)*.9*a,gn=1-(1-f)*.3*a;for(let c=0;c<3;c++)p[o+c]=255*(p[o+c]/255)**gm*gn}
+    x.putImageData(d,X,Y);return new Promise(y=>cv.toBlob(b=>y(URL.createObjectURL(b)),'image/webp',.92))})());return tints.get(key)}
+  function zoom(on,box=[],fr=[.34,.62]){const el=imgs[0],W=el.offsetWidth,H=el.offsetHeight,s=Math.max(W/16,H/9),[a0,b0,a1,b1]=box,Z=Math.min(5,fr[W>900?0:1]*100/(a1-a0)*W/(16*s));
+    const px=(W-16*s)/2+(a0+a1)/200*16*s,py=(H-9*s)/2+(b0+b1)/200*9*s,tx=W*(W>900?.38:.5),ty=H*(W>900?.46:.5);
+    imgs.forEach(i=>i.style.transform=on?`translate(${tx-W/2-(px-W/2)*Z}px,${ty-H/2-(py-H/2)*Z}px) scale(${Z})`:'')}
+  const sv=$('#spin');
+  function spin(c,was){if(!c&&!was)return render();const off=()=>sv.classList.remove('on');let went=false;const go=()=>{if(went)return;went=true;render()};
+    sv.onplaying=()=>{sv.classList.add('on');go()};sv.onended=off;sv.onerror=()=>{off();go()};sv.dataset.k=st.veh+c;sv.src=`vid/${hd?'hd/':''}spin-${st.veh}-${c||was+'-r'}.mp4`;sv.play().catch(()=>{off();go()})}
+  function btn(cls,html,on,fn,label){const b=document.createElement('button');b.type='button';b.className=cls;b.role='radio';b.innerHTML=html;b.setAttribute('aria-checked',on);if(label)b.setAttribute('aria-label',label);b.onclick=fn;return b}
+  function render(){const [name,base,cols]=V[st.veh];if(sv.dataset.k!==st.veh+st.col||st.mode==='ppf'||st.film){sv.pause();sv.classList.remove('on')}if(!pk().some(p=>p[0]===st.pkg))st.pkg='front';
+    $('#sveh').value=st.veh;
+    ['ppf','col','wrap'].forEach(m=>$('#t-'+m).setAttribute('aria-selected',st.mode===m));
+    $('#sopts').hidden=st.mode!=='ppf';const hl=st.mode==='ppf'&&st.pkg==='lights',gl=st.mode==='ppf'&&st.pkg==='glass';$('#shl').hidden=!hl&&!gl;$('#sinfo').hidden=!gl;$('#sinfo').textContent=WS[st.ws][1];zoom(hl||gl,hl?HL[st.veh]:WG[st.veh],hl?[.34,.62]:[.46,.9]);
+    $('#shl').replaceChildren(...(gl?WS.map(([n],k)=>btn('chip',n,k===st.ws,()=>{st.ws=k;const S=$('#studio .stage');S.classList.remove('glint');void S.offsetWidth;S.classList.add('glint');render()})):SH.map(([n,v],k)=>btn('chip',`${n} <small>${v}</small>`,k===st.shade,()=>{st.shade=k;render()}))));$('#call').hidden=st.mode==='ppf';const fm=st.mode!=='ppf'&&st.film;$('#film').hidden=!fm;if(fm){$('#film img').src=`img/film/${fm[0]}.webp`;$('#film b').textContent=fm[2];$('#film small').textContent=fm[1]+' · film sample'}$('#ssw').hidden=$('#sall').hidden=$('#styp').hidden=st.mode==='ppf';[...$('#sall').children].forEach(b=>b.setAttribute('aria-checked',b.f===st.film));
+    $('#sopts').replaceChildren(...pk().map(([k,n,pr,d])=>btn('pkg',`<b>${n}</b><span class="pr">${money(pr)}</span><small>${d}</small>`,k===st.pkg,()=>{st.pkg=k;render()})));
+    const cur=st.col||base,sp=document.createElement('span');sp.textContent=st.film?st.film[2]:C[cur][1]+(st.col?'':' (as it is now)');
+    $('#ssw').replaceChildren(sp);pre();
+    const p=pk().find(x=>x[0]===st.pkg);
+    if(hl){const [n,v]=SH[st.shade];$('#stitle').innerHTML='Headlight <br>PPF';$('#stext').textContent=`${name} · Headlight PPF in ${n} (${v}). Pick a shade to see it on the headlight.`;$('#spl').textContent=`Headlight PPF · ${n} ${v}`;$('#spr').textContent=money(p[2])}
+    else if(gl){$('#stitle').innerHTML='Windshield <br>PPF';$('#stext').textContent=`${name} · EPU windshield film. ${WS[st.ws][1]}`;$('#spl').textContent='Windshield PPF · EPU';$('#spr').textContent=money(p[2])}
+    else if(st.mode==='ppf'){$('#stitle').innerHTML='Paint <br>protection film';$('#stext').textContent=`${name} · ${p[1]}. The panels lit in red are the ones that get the film. STEK, PurePPF or GSWF film.`;$('#spl').textContent=p[1]+' · starting at';$('#spr').textContent=money(p[2])}
+    else{const F=FILM[st.mode];$('#stitle').innerHTML='Or change <br>the colour';$('#stext').textContent=st.film?`${st.film[2]} (${st.film[1]}) shown on the ${name} as a colour preview. The card is the real film sample. ${F[1]}`:`${name} in ${C[cur][1].toLowerCase()}. ${F[1]}`;$('#spl').textContent=F[0]+' · starting at';$('#spr').textContent=money(F[bike()?3:2])}
+    if(fm){const v=st.veh;tint(v,fm[4],sheen(fm)).then(u=>{if(st.film===fm&&st.veh===v&&st.mode!=='ppf')show(u)},()=>show(file(v,'col')))}else if(hl){const v=st.veh,k=st.shade;smoke(v,k).then(u=>{if(st.veh===v&&st.shade===k&&st.pkg==='lights'&&st.mode==='ppf')show(u)},()=>show(file(v,'col')))}else if(gl)show(`img/studio/${small?'hd/':'4k/'}${st.veh}.webp`);else show(file(st.veh,st.mode,st.pkg,st.col));
+    // warm the other states of this vehicle so the next tap is instant
+    [...pk().filter(x=>x[2]>800).map(x=>file(st.veh,'ppf',x[0])),file(st.veh,'col')].forEach(u=>{new Image().src=u})}
+  $('#sveh').innerHTML=[['Cars',k=>!BIKES.includes(k)],['Motorcycles',k=>BIKES.includes(k)]].map(([l,f])=>`<optgroup label="${l}">${Object.keys(V).filter(f).map(k=>`<option value="${k}">${V[k][0]}</option>`).join('')}</optgroup>`).join('');
+  $('#sveh').onchange=e=>{st.veh=e.target.value;st.col=null;st.film=null;render()};
+  // colour library: Greg's film catalogue (img/film.json, built by work/v8/film.py), loaded the first time it is opened
+  let lib,fin='all',typ='gloss';const FIN=[['all','All'],['gloss','Gloss'],['matte','Matte + Satin'],['liquid','Liquid Metal'],['plating','Chrome'],['carbon','Carbon']];
+  // swatches by film type, each type sorted neutrals (light to dark) then round the colour wheel
+  const hue=h=>{const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(d<.08)return -mx;return 1+((mx===r?(g-b)/d+6:mx===g?(b-r)/d+2:(r-g)/d+4)%6)};
+  function swatches(){$('#styp').replaceChildren(...FIN.slice(1).map(([k,l])=>btn('chip',`${l} <small>${lib.filter(f=>f[3]===k).length}</small>`,k===typ,()=>{typ=k;swatches()})));
+    $('#sall').replaceChildren(...lib.filter(f=>f[3]===typ).sort((a,b)=>hue(a[4])-hue(b[4])).map(f=>{const b=btn('',' ',f===st.film,()=>{st.film=f;st.col=null;render()},f[1]+' '+f[2]);b.f=f;b.title=f[1]+' '+f[2];b.style.setProperty('--c','#'+f[4]);return b}));$('#sall').scrollTop=0;pre()}
+  function pre(){const [,base,cols]=V[st.veh],box=$('#sall');box.querySelectorAll('.pre').forEach(b=>b.remove());
+    box.prepend(...[null,...cols].map(c=>{const b=btn('pre',' ',!st.film&&c===st.col,()=>{const was=st.film?null:st.col;if(was===c&&!st.film)return;st.col=c;st.film=null;spin(c,was)},C[c||base][1]+' · spins');b.title=C[c||base][1];b.style.setProperty('--c',C[c||base][0]);return b}))}
+  const DROP='TPU2024 TPU2018 TPU3130 TPU2017 TPU2042 TPU2025 TPU3029 TPU2015 TPU3042 TPU2043 TPU3041 TPU1019 TPU1022 TPU1021 TPU2012 TPU3062 TPU1018 TPU3054 TPU9011 TPU1007 TPU6007 TPU3074 TPU2006 TPU2021'.split(' ');
+  const libP=fetch('img/film.json').then(r=>r.json()).then(l=>{lib=l.filter(f=>!DROP.includes(f[0]));swatches()});
+  function grid(){const q=$('#cq').value.trim().toLowerCase();
+    $('#cfin').replaceChildren(...FIN.map(([k,l])=>btn('chip',l,k===fin,()=>{fin=k;grid()})));
+    $('#cgrid').replaceChildren(...lib.filter(f=>(fin==='all'||f[3]===fin)&&(f[1]+' '+f[2]).toLowerCase().includes(q)).map(f=>{const b=document.createElement('button');b.type='button';
+      b.innerHTML=`<img src="img/film/${f[0]}.webp" alt="" loading="lazy" width="300" height="250"><b></b><small></small>`;b.children[1].textContent=f[2];b.children[2].textContent=f[1];
+      b.onclick=()=>{st.film=f;st.col=null;$('#cd').close();render()};return b}))}
+  $('#call').onclick=async()=>{$('#cd').showModal();await libP;grid()};$('#cq').oninput=grid;$('#cx').onclick=()=>$('#cd').close();
+  ['ppf','col','wrap'].forEach(m=>$('#t-'+m).onclick=()=>{st.mode=m;render()});
+  new IntersectionObserver(([e],o)=>{if(e.isIntersecting){render();o.disconnect()}},{rootMargin:'100% 0px'}).observe($('#studio'));
+  const summary=()=>{const [name,base]=V[st.veh];return st.mode==='ppf'?`PPF · ${pk().find(x=>x[0]===st.pkg)[1]}${st.pkg==='lights'?' · '+SH[st.shade].slice(0,2).join(' '):''} · shown on the ${name}`:`${FILM[st.mode][0]} · ${st.film?st.film[2]+' ('+st.film[1]+')':C[st.col||base][1]} · shown on the ${name}`};
+  return{set(veh,mode){st.veh=veh;st.mode=mode;st.col=null;render()},summary}})();
+document.querySelectorAll('[data-veh]').forEach(a=>a.addEventListener('click',e=>{studio.set(a.dataset.veh,a.dataset.mode);
+  // desktop: the camera swings from the garage to the vehicle they picked, then the stills take over
+  if(small||calm)return;const S=$('#studio'),fly=$('#fly');e.preventDefault();fly.src=`vid/${uhd?'4k/':''}fly-${a.dataset.veh}.mp4`;
+  S.classList.add('fly');S.scrollIntoView({behavior:'instant'});const done=()=>S.classList.remove('fly');fly.onended=done;fly.onerror=done;fly.play().catch(done)}));
+
+function toast(eb,title,rows){$('#toast-e').textContent=eb;$('#toast-t').textContent=title;$('#toast-d').innerHTML='';
+  rows.forEach(([k,v])=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;$('#toast-d').append(dt,dd)});setTimeout(()=>$('#toast').classList.add('on'),600)}
+$('#sq').onclick=()=>{$('#qsum').textContent=studio.summary();$('#qd').showModal()};document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{$('#qsum').textContent=b.dataset.q;$('#qd').showModal()});$('#qx').onclick=()=>$('#qd').close();
+$('#qf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  // ponytail: demo stops here; the real build posts this to a form endpoint that emails Greg
+  toast("Greg's inbox · new quote request",'Quote request received.',[['Wants',$('#qsum').textContent],['Car',`${f.get('year')} ${f.get('make')}`],['Client',`${f.get('name')} · ${f.get('phone')}`],['Email',f.get('email')],...(f.get('note')?[['Note',f.get('note')]]:[])]);
+  $('#qd').close();e.target.reset()};
+
+// process viewer: click to switch, auto-advances until someone picks a view
+(()=>{const P=[['foam','Snow Foam','Pre-wash','Thick foam lifts grit off the paint before a wash mitt ever touches it.'],
+  ['decon','Decontamination','Iron + Clay','Iron remover bleeds purple as it dissolves brake dust, then clay pulls out what washing leaves behind.'],
+  ['correct','Paint Correction','Measured First','Paint thickness is measured, then one or two stage machine polishing removes the swirls and oxidation.'],
+  ['ceramic','Ceramic Coating','Feynlab · Gyeon','Coatings from 4 to 10 years. Water beads and rolls straight off.'],
+  ['ppf','Paint Protection Film','STEK, PurePPF and GSWF','Film goes on after correction, so nothing is sealed underneath it.']];
+  const stage=$('#stage'),list=$('#vlist'),tk=$('#vtick');let i=0,auto=!calm,t0=performance.now(),vis=false;
+  const vids=P.map(([k],n)=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload=n?'none':'auto';v.poster=`img/${hd?'hd/':''}p-${k}.jpg`;v.dataset.src=`vid/${uhd?'4k/':hd?'hd/':''}p-${k}.mp4`;v.setAttribute('aria-hidden','true');stage.prepend(v);return v});
+  P.forEach(([k,t,s],n)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<img src="img/p-${k}.jpg" alt="" loading="lazy"><span><b>${t}</b><small>${s}</small></span>`;b.onclick=()=>{auto=false;tk.style.width=0;go(n)};list.append(b)});
+  function go(n){i=n;vids.forEach((v,j)=>{const on=j===n;v.classList.toggle('on',on);if(on){if(!v.src)v.src=v.dataset.src;if(vis)v.play().catch(()=>{})}else v.pause()});
+    list.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',j===n);if(j===n&&list.scrollWidth>list.clientWidth)list.scrollTo({left:b.offsetLeft-16,behavior:'smooth'})});$('#ptitle').textContent=P[n][1];$('#ptext').textContent=P[n][3];t0=performance.now()}
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;const v=vids[i];if(vis)v.play().catch(()=>{});else v.pause();
+    if(vis)vids.forEach(v=>{if(!v.src)v.src=v.dataset.src})},{threshold:.35}).observe($('#process'));
+  (function loop(now){if(auto&&vis){const f=(now-t0)/5200;tk.style.width=Math.min(100,f*100)+'%';if(f>=1)go((i+1)%P.length)}requestAnimationFrame(loop)})(performance.now());
+  go(0);document.querySelectorAll('[data-view]').forEach(a=>a.addEventListener('click',()=>{auto=false;tk.style.width=0;go(+a.dataset.view)}))})();
+
+// booking: Greg's price list (12-06). Every price is a "starting at". An array is priced by size [small, medium, large, truck / XL].
+const VEH=[['s','Small'],['m','Medium'],['l','Large'],['xl','Truck / Extra Large'],['bike','Motorcycle']];
+const D5='Full detail, decontamination, 5 year coating',D4='Full detail, single stage paint correction, 4 year coating',D10='Full detail, single stage paint correction, 6 to 10 year coating';
+const CER=(a,b,c,d,e)=>[['Feynlab PPF and Vinyl V3',D5,a],['Feynlab Ceramic Matte',D5,b],['Feynlab Ceramic V3',D4,c],['Feynlab Ceramic Ultra V3',D10,d],['Gyeon Infinite Evo',D10,e]];
+const IN='Interior is vacuumed, seats and plastic are wiped down and dressed.';
+const CAT={
+  wrap:{l:'Wrap (PET)',car:[['Full Wrap','Colour change, any colour',3899]],bike:[['Full Wrap','Colour change, any colour',1399]],x:'Film: 3M, KPMF or Aluko.'},
+  ppf:{l:'PPF',car:[['Headlight PPF','Light Smoke 50% VLT, Medium Smoke 35% VLT or Dark Smoke 20% VLT',199],['Windshield PPF','EPU',649],['Full Bumper and Partial Front End','Front bumper, partial hood, partial fenders, headlights, mirrors (optional)',899],['Full Front End','Front bumper, full hood, full fenders, headlights, mirrors',1399],['Full Front End + Rocker Panels','Front bumper, full hood, full fenders, headlights, mirrors, rocker panels',1899],['Track Pack','Front bumper, full hood, full fenders, headlights, mirrors, rockers, A-pillars, roof strip',2199],['Full Car','All painted surfaces',4699],['Custom','Tell us the panels you want covered',null]],
+    bike:[['Front End','',899],['Full Bike','',2999]],x:'Film: STEK, PurePPF or GSWF. Optional Add-Ons: Door edges, door cups, rocker panels, rear trunk ledge, A-pillars and roof strip, headlights and taillights.'},
+  cppf:{l:'Colour PPF',car:[['Colour PPF','Protects the paint from stone chips, scratches, debris and harmful UV rays while changing the appearance of the vehicle.',5499]],bike:[['Colour PPF','Protects the paint from stone chips, scratches, debris and harmful UV rays while changing the appearance of the vehicle.',2899]],x:'Film: STEK, PurePPF or GSWF.'},
+  cer:{l:'Ceramic',car:[...CER([699,799,899,999],[699,799,899,999],[799,899,999,1099],[899,999,1099,1199],[899,999,1099,1199]),['Interior Ceramic Coating','Any size',350]],bike:CER(499,699,699,799,799),
+    x:'Car packages include a complimentary wheel and glass coating. Each additional paint correction stage: $200.',xb:'Each additional paint correction stage: $125.'},
+  pc:{l:'Paint Correction',car:[['Single Stage','Entire vehicle is washed, decontaminated and polished One time.',350],['Two Stage','Entire vehicle is washed, decontaminated and polished Two times.',550],['Three Stage','Entire vehicle is washed, decontaminated and polished Three times.',650],['Full Stage','Entire vehicle is washed, decontaminated and polished Four+ times.',899]],bike:[['Paint Correction','Quoted per stage',null]],x:'Paint thickness is measured before any correction.'},
+  det:{l:'Detailing',car:[['Full Exterior','Entire vehicle is washed, paint and wheels. Tires are dressed and paint is sealed.',200],['Small Interior',IN,150],['Medium Interior',IN,200],['Large Interior',IN,225],['Full In and Out','Everything in the Full Exterior and Interior are included.',350]],
+    bike:[['Motorcycle Detail','Wash, decontamination and a ceramic based sealant',300]],x:'Add-Ons: Shampoo $100, extra dirty interior $100.',xb:''}
+};
+const st={veh:'m',cat:'ppf',pkg:4};
+function chips(el,list,key){el.innerHTML='';
+  list.forEach(([v,l])=>{const b=document.createElement('button');b.type='button';b.className='chip';b.role='radio';b.innerHTML=l;b.setAttribute('aria-checked',st[key]===v);
+    b.onclick=()=>{if(key==='cat'||(v==='bike')!==(st.veh==='bike'))st.pkg=0;st[key]=v;render()};el.append(b)})}
+function render(){
+  chips($('[data-g=veh]'),VEH,'veh');chips($('[data-g=cat]'),Object.entries(CAT).map(([k,v])=>[k,v.l]),'cat');
+  const c=CAT[st.cat],bike=st.veh==='bike',list=bike?c.bike:c.car,box=$('#book .pkgs'),sz=['s','m','l','xl'].indexOf(st.veh);box.innerHTML='';
+  const cost=p=>{const v=Array.isArray(p)?p[sz]:p;return v?'$'+v.toLocaleString('en-CA'):'Quote'};
+  list.forEach(([n,d,pr],i)=>{const b=document.createElement('button');b.type='button';b.className='pkg';b.role='radio';b.setAttribute('aria-checked',st.pkg===i);
+    b.innerHTML=`<b>${n}</b><span class="pr">${cost(pr)}</span><small>${d}</small>`;b.onclick=()=>{st.pkg=i;render()};box.append(b)});
+  const [n,,pr]=list[st.pkg];$('#price').textContent=cost(pr);$('#pk-note').textContent=bike&&'xb' in c?c.xb:c.x;
+  $('#s-veh').textContent=VEH.find(v=>v[0]===st.veh)[1];$('#s-pkg').textContent=c.l+' · '+n;
+}
+render();
+$('#quote').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+  // ponytail: demo stops here; the real build posts this to a form endpoint that texts and emails Greg
+  const rows=[['Vehicle',`${f.get('year')} ${f.get('make')} · ${$('#s-veh').textContent}`],['Work',$('#s-pkg').textContent],['Starting at',$('#price').textContent],['Where',f.get('town')],['Client',`${f.get('name')} · ${f.get('phone')}`]];
+  toast("Greg's phone · new request",'New request. Zero phone calls.',rows);
+  $('#done-t').textContent=`${$('#s-pkg').textContent}, ${f.get('town')}. Greg will text ${f.get('phone')} to set a day.`;
+  $('#sum').classList.add('ok')};
+
+// portfolio: [label, [[file,w,h],...]] per car (img/gallery.json); the first photo is the tile, a tap opens the rest
+fetch('img/gallery.json').then(r=>r.json()).then(g=>{const lb=$('#lb'),im=$('#lbi');let c=0,k=0;
+  const show=()=>{const [l,ph]=g[c],[f,w,h]=ph[k];im.width=w;im.height=h;im.src='img/'+f;im.alt=l+' at Valhalla Auto Spa';$('#lbc').textContent=`${l} · ${k+1} / ${ph.length}`;new Image().src='img/'+ph[(k+1)%ph.length][0]};
+  const step=d=>{k=(k+d+g[c][1].length)%g[c][1].length;show()};
+  $('#gal').innerHTML=g.map(([l,ph],i)=>`<figure tabindex="0" role="button" data-i="${i}" aria-label="${l}, ${ph.length} photos"><img src="img/${ph[0][0]}" alt="${l} detailed by Valhalla Auto Spa" width="${ph[0][1]}" height="${ph[0][2]}" loading="lazy" decoding="async"><figcaption>${l}<small>${ph.length} photos</small></figcaption></figure>`).join('');
+  const open=e=>{const f=e.target.closest('figure');if(!f||(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();c=+f.dataset.i;k=0;show();lb.showModal()};
+  $('#gal').onclick=open;$('#gal').onkeydown=open;$('#lbp').onclick=()=>step(-1);$('#lbn').onclick=()=>step(1);im.onclick=()=>step(1);$('#lbx').onclick=()=>lb.close();
+  lb.onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}});
 </script>
-<script src="app.js?v=2"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"008eca71676445a1b6b4a4717e63fb15","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

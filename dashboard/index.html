@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WrapGuy — Company Dashboard</title>
+<style>
+:root{
+  --bg:#0b0e14; --panel:#12161f; --panel2:#171c28; --line:#232a3a;
+  --text:#e8ecf4; --muted:#8b94a7; --gold:#f0b429; --gold-dim:#8a6a1c;
+  --green:#3fb96f; --red:#e5534b; --blue:#58a6ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+a{color:var(--blue);text-decoration:none}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 8px}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--gold-dim)}
+/* login */
+#login{display:flex;align-items:center;justify-content:center;min-height:100vh;flex-direction:column;gap:18px}
+#login .brand{font-size:34px;font-weight:800;letter-spacing:2px}
+#login .brand span{color:var(--gold)}
+#login p{color:var(--muted)}
+.gbtn{display:flex;align-items:center;gap:10px;background:#fff;color:#111;border:none;border-radius:8px;padding:10px 22px;font-weight:600;font-size:15px}
+.gbtn svg{width:18px;height:18px}
+/* layout */
+#app{display:none}
+.layout{display:flex;min-height:100vh}
+aside{width:230px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column}
+.logo{font-size:20px;font-weight:800;letter-spacing:1.5px;padding:0 10px 4px}
+.logo span{color:var(--gold)}
+.logo-sub{color:var(--muted);font-size:11px;padding:0 10px 18px}
+.navgroup{margin-top:14px}
+.navgroup h4{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:0 10px 6px}
+.navitem{display:block;width:100%;text-align:left;background:none;border:none;color:var(--text);padding:7px 10px;border-radius:6px;margin-bottom:2px}
+.navitem:hover{background:var(--panel2)}
+.navitem.active{background:var(--panel2);color:var(--gold);font-weight:600}
+.navitem.soon{color:#525b6e;cursor:default}
+.navitem.soon:hover{background:none}
+.navitem .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-left:6px;vertical-align:middle}
+aside .user{margin-top:auto;padding:10px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+aside .user button{background:none;border:none;color:var(--muted);text-decoration:underline;padding:0;margin-top:4px}
+main{flex:1;padding:26px 30px;max-width:1200px}
+h1{font-size:22px;margin-bottom:4px}
+.sub{color:var(--muted);margin-bottom:22px}
+/* cards + tables */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:24px;font-weight:700;margin-top:2px}
+.kpi .l{color:var(--muted);font-size:12px}
+.kpi .v.good{color:var(--green)} .kpi .v.bad{color:var(--red)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:18px}
+.card h2{font-size:16px;margin-bottom:10px}
+.card h3{font-size:14px;margin:14px 0 6px;color:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--muted);text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #1a2030;vertical-align:top}
+tr:hover td{background:#141926}
+td input,td select,td textarea{width:100%;border-color:transparent;background:transparent;padding:4px 6px}
+td input:hover,td select:hover,td textarea:hover{border-color:var(--line);background:var(--panel2)}
+td textarea{resize:vertical;min-height:30px}
+.chip{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:600;border:1px solid var(--line)}
+.chip.new{color:var(--blue);border-color:var(--blue)} .chip.contacted{color:var(--gold);border-color:var(--gold-dim)}
+.chip.quoted{color:#c792ea;border-color:#c792ea} .chip.won{color:var(--green);border-color:var(--green)}
+.chip.lost{color:var(--red);border-color:var(--red)} .chip.idea{color:var(--muted)}
+.chip.scripted{color:var(--blue)} .chip.shot{color:#c792ea} .chip.scheduled{color:var(--gold)} .chip.posted{color:var(--green)}
+.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:6px 14px}
+.btn:hover{border-color:var(--gold-dim)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#111;font-weight:700}
+.btn.sm{padding:2px 9px;font-size:12px}
+.btn.danger{color:var(--red)}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+/* playbook */
+.play{max-width:860px}
+.play h2{color:var(--gold);margin:18px 0 8px;font-size:15px}
+.play ul{margin:6px 0 6px 20px}
+.play li{margin-bottom:5px}
+.play .note{background:var(--panel2);border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 6px 6px 0;margin:10px 0;color:#cdd4e0}
+.err{background:#3a1518;border:1px solid var(--red);color:#f0a8a4;padding:10px 14px;border-radius:8px;margin:12px 0;display:none}
+@media(max-width:800px){.layout{flex-direction:column}aside{width:100%;border-right:none;border-bottom:1px solid var(--line)}main{padding:18px}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="brand">WRAP<span>GUY</span></div>
+  <p>Athem Ventures — WrapGuy Dashboard</p>
+  <button class="gbtn" id="gsignin">
+    <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18A10.97 10.97 0 0 0 1 12c0 1.77.43 3.45 1.18 4.94l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>
+    Sign in with Google
+  </button>
+  <div class="err" id="loginerr"></div>
+</div>
+
+<div id="app"><div class="layout">
+<aside>
+  <div class="logo">WRAP<span>GUY</span></div>
+  <div class="logo-sub">Athem Ventures</div>
+  <div class="navgroup">
+    <h4>Company</h4>
+    <button class="navitem active" data-view="overview">Overview</button>
+  </div>
+  <div class="navgroup">
+    <h4>Agents</h4>
+    <button class="navitem" data-view="ads">Marketing · IG Ads<span class="dot"></span></button>
+    <button class="navitem" data-view="leads">Marketing · Leads &amp; Spend</button>
+    <button class="navitem" data-view="content">Marketing · IG Content</button>
+    <button class="navitem" data-view="ugc">Marketing · UGC Ideas<span class="dot"></span></button>
+    <button class="navitem" data-view="os">Company OS<span class="dot"></span></button>
+    <button class="navitem soon">Operations · soon</button>
+    <button class="navitem soon">Finance · soon</button>
+    <button class="navitem soon">Sales · soon</button>
+  </div>
+  <div class="user"><span id="uemail"></span><br><button id="signout">Sign out</button></div>
+</aside>
+<main>
+  <div class="err" id="apperr"></div>
+
+  <!-- OVERVIEW -->
+  <section id="view-overview">
+    <h1>Overview</h1>
+    <div class="sub">Company-wide picture. Live data from the Marketing agent below.</div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><h2>Recent leads</h2><div id="recent-leads" class="muted">Loading…</div></div>
+    <div class="card"><h2>Content pipeline</h2><div id="recent-content" class="muted">Loading…</div></div>
+  </section>
+
+  <!-- ADS -->
+  <section id="view-ads" style="display:none">
+    <h1>Marketing Agent — Instagram Ads</h1>
+    <div class="sub">Playbook + campaign tracker for the San Antonio wrap shop.</div>
+    <div class="card play" id="playbook">
+      <h2>Setup (one time, desktop)</h2>
+      <ul>
+        <li>Switch the shop Instagram to a <b>Business account</b> (IG app → Settings → Account type).</li>
+        <li>Create a <b>Facebook Page</b> (name/phone/address/hours matching the IG bio) — required for ads.</li>
+        <li>At <b>business.facebook.com</b> create a Business Portfolio; add the Page + Instagram (Settings → Accounts).</li>
+        <li>Billing → add a card → ad account live (USD, timezone America/Chicago).</li>
+        <li>Lead destination: <b>Instagram Instant Form</b> (name + phone in-app, leads land in Meta Leads Center, CSV export) — no website needed. Alternative: IG DM ads.</li>
+      </ul>
+      <div class="note">Ownership trap: an IG account can belong to only one Business Portfolio. If a past freelancer “owns” it, fix that first.</div>
+      <h2>First campaign (in Ads Manager — not the Boost button)</h2>
+      <ul>
+        <li>Objective: <b>Leads</b> · Budget <b>$25–50/day</b> · Radius <b>15–25 mi</b> around the shop · Age 21–55 · Placements: Advantage+.</li>
+        <li>Creative is 80%: vertical 9:16 before/after wrap reveals, hook in first 3 seconds, one clear offer (“Free wrap quote in 2 min” / “$500 off color change”). Run 2–3 versions.</li>
+        <li>Instant form: name, phone, one question (“What vehicle + what service?”).</li>
+        <li>Leave it alone 7–14 days (learning phase). Don’t tweak budgets daily.</li>
+      </ul>
+      <h2>Benchmarks &amp; rules of thumb (2026)</h2>
+      <ul>
+        <li>Meta lead campaigns average <b>~$27/lead</b>; local auto services ~$32–45/lead. $1,000/mo ≈ 20–30 leads.</li>
+        <li>CPL ≤ $40 → raise budget 20% at a time (max every 3 days). CPL &gt; $60 after 2 weeks → fix creative/offer first.</li>
+        <li>Below ~$15/day Meta can’t optimize well.</li>
+        <li>Retarget video engagers (warm, cheap). Lookalike from 100+ leads later.</li>
+        <li>Call/text new leads within the hour; 2–3 follow-ups. Slow follow-up is why shops say “ads didn’t work.”</li>
+      </ul>
+      <h2>Weekly routine (15 min)</h2>
+      <ul>
+        <li>Check spend vs leads in Meta Business Suite → Insights + Leads Center.</li>
+        <li>Kill any ad with CPL &gt; 2× your average. Refresh creatives every 2–3 weeks (ad fatigue).</li>
+        <li>Log spend + leads in the tracker → this page updates the KPIs.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="toolbar"><h2 style="margin:0">Campaign tracker</h2><span style="flex:1"></span><button class="btn sm" id="add-campaign">+ Add campaign</button></div>
+      <table><thead><tr><th>Campaign</th><th>Objective</th><th>Daily budget</th><th>Start</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="campaigns"></tbody></table>
+    </div>
+  </section>
+
+  <!-- LEADS & SPEND -->
+  <section id="view-leads" style="display:none">
+    <h1>Marketing Agent — Leads &amp; Spend</h1>
+    <div class="sub">Log every Meta lead and every dollar of ad spend. KPIs compute automatically.</div>
+    <div class="kpis" id="leadkpis"></div>
+    <div class="card">
+      <div class="toolbar"><h2 style="margin:0">Leads</h2><span style="flex:1"></span><button class="btn sm" id="add-lead">+ Add lead</button></div>
+      <table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Vehicle</th><th>Service</th><th>Source</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="leads"></tbody></table>
+    </div>
+    <div class="card">
+      <div class="toolbar"><h2 style="margin:0">Ad spend</h2><span style="flex:1"></span><button class="btn sm" id="add-spend">+ Add spend</button></div>
+      <table><thead><tr><th>Date</th><th>Item</th><th>Amount</th><th></th></tr></thead><tbody id="spend"></tbody></table>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section id="view-content" style="display:none">
+    <h1>Marketing Agent — Instagram Content</h1>
+    <div class="sub">Content calendar for the shop IG. Edit hooks, captions and status as you post.</div>
+    <div class="toolbar"><span style="flex:1"></span><button class="btn sm" id="seed-content">Load starter content (16 posts)</button><button class="btn sm" id="add-content">+ Add post</button></div>
+    <div class="card">
+      <table><thead><tr><th style="width:70px">When</th><th style="width:80px">Format</th><th>Hook / idea</th><th>Caption + hashtags</th><th style="width:110px">Status</th><th></th></tr></thead><tbody id="content"></tbody></table>
+    </div>
+  </section>
+  <section id="view-ugc" style="display:none">
+    <h1>Marketing Agent — UGC Video Ideas</h1>
+    <div class="sub">Repository of UGC / video ideas to execute later. Each entry: source, steps, ready-to-use prompts. Add new ideas at the bottom of the UGC_IDEAS list in app.js.</div>
+    <div id="ugc-ideas"></div>
+  </section>
+
+  <!-- COMPANY OS -->
+  <section id="view-os" style="display:none">
+    <h1>Company OS — Agent Setup</h1>
+    <div class="sub">One context file + four specialist agents, per the Company OS playbook. Files live in the repo under <code>company-os/</code>.</div>
+
+    <div class="card">
+      <h2>00 · Company OS <span class="muted">(core context — paste into Claude.ai project)</span></h2>
+      <p class="muted">The single source of truth every agent inherits: <strong>Company</strong> (San Antonio wrap/PPF/tint shop, quote in 2 min via DM "QUOTE"), <strong>Offer</strong> (color-change wraps, PPF, tint, fleet/commercial wraps), <strong>ICP</strong> (metro owners 21–55, new/used vehicle buyers and local fleets), <strong>Voice</strong> (punchy, honest, Texan), <strong>Non-negotiables</strong> (no quotes without seeing the vehicle, honest PPF-vs-vinyl advice, no corporate-speak), and the 7-step quote → install → review process.</p>
+    </div>
+
+    <div class="card">
+      <h2>01 · Researcher</h2>
+      <p class="muted">Market intelligence, competitor tracking, lead research. Output format: KEY FINDING → EVIDENCE → SOURCE → WHY IT MATTERS. Flags unverified findings; never pads. Biased toward San Antonio auto market, Texas truck/SUV behavior, and wrap/PPF pricing signals.</p>
+    </div>
+
+    <div class="card">
+      <h2>02 · Writer</h2>
+      <p class="muted">All external content in the owner's real voice — IG captions, reels scripts, carousels, DM replies, ad copy. Short sentences (≤20 words), no fluff openings, no AI-isms. Voice calibrated from real WrapGuy posts.</p>
+    </div>
+
+    <div class="card">
+      <h2>03 · Closer</h2>
+      <p class="muted">Converts interested prospects: one-page proposals (scope/timeline/investment), objection handling without arguing (acknowledge, redirect, one option), and day 1 / 3 / 7 follow-up cadence — confirm, add value, direct yes/no.</p>
+    </div>
+
+    <div class="card">
+      <h2>04 · Operator</h2>
+      <p class="muted">Internal ops: SOPs, project tracking (status → next action → owner), decision frameworks, and the Monday weekly review. Tracks install slots, deposits, review collection, and ad-campaign health.</p>
+    </div>
+
+    <div class="card">
+      <h2>How they run as one system</h2>
+      <p class="muted">Researcher finds the intelligence → Writer turns it into content or copy → Closer converts the interested → Operator keeps it all organized. The Company OS file is written once and never re-explained: every agent session already knows the offer, the voice, and the process.</p>
+    </div>
+  </section>
+</main>
+</div></div>
+
+<script>
+window.__WRAPGUY_CFG__ = { firebase: {
+  apiKey: "AIzaSyAQP7_abyuHfhdKyxBuxwLdsWHw61Gkf-E", authDomain: "wealthy-dashboard-3a543.firebaseapp.com", projectId: "wealthy-dashboard-3a543",
+  storageBucket: "wealthy-dashboard-3a543.firebasestorage.app", messagingSenderId: "48394281648", appId: "1:48394281648:web:629c0a9840de381529d175"
+}};
+const ALLOWED = ["amit@amplifierhealth.com","mehta@helix.harvard7.net","troy@amplifierhealth.com"];
+const LEAD_STATUSES = ["new","contacted","quoted","won","lost"];
+const CONTENT_STATUSES = ["idea","scripted","shot","scheduled","posted"];
+</script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
